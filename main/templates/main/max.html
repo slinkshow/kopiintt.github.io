@@ -1,0 +1,243 @@
+{% load static %}
+{% load markdown_filters %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+    <title>Информация о MAX | Безопасность и история</title>
+
+    <!-- Подключаем библиотеку для преобразования Markdown в HTML -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        /* Принудительное применение фонового цвета/градиента из style.css */
+        body {
+            background:
+                radial-gradient(circle at top left, rgba(20, 32, 82, 0.22), transparent 35%),
+                radial-gradient(circle at top right, rgba(70, 110, 180, 0.08), transparent 30%),
+                linear-gradient(
+                    180deg,
+                    #050816 0%,
+                    #08101F 45%,
+                    #04070F 100%
+                );
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Контейнер для основного контента */
+        .page-content-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            box-sizing: border-box;
+        }
+
+        /* --- АДАПТАЦИЯ СТИЛЕЙ ПОД ТЕГИ MARKDOWN --- */
+
+        /* Стилизация заголовков разделов */
+        #max-content h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            margin-top: 60px;
+            margin-bottom: 25px;
+            color: #FFFFFF;
+            letter-spacing: -0.5px;
+            border-left: 5px solid #246BFD;
+            padding-left: 15px;
+            display: block;
+        }
+
+        /* Стилизация остального текста */
+        #max-content p,
+        #max-content li,
+        #max-content blockquote {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        #max-content p {
+            margin: 0 0 16px 0;
+        }
+
+        /* Красивое оформление списков */
+        #max-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+        }
+
+        #max-content ul li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 14px;
+        }
+
+        #max-content ul li::before {
+            content: "—";
+            position: absolute;
+            left: 5px;
+            color: #246BFD;
+            font-weight: bold;
+        }
+
+        /* Стили для нумерованного списка установки */
+        #max-content ol {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+            counter-reset: max-counter;
+        }
+
+        #max-content ol li {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            counter-increment: max-counter;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        #max-content ol li::before {
+            content: counter(max-counter) ". ";
+            color: #246BFD;
+            font-weight: bold;
+            margin-right: 10px;
+            white-space: nowrap;
+        }
+
+        /* Выделение цитаты */
+        #max-content blockquote {
+            background: rgba(36, 107, 253, 0.1);
+            border-left: 4px solid #246BFD;
+            padding: 20px;
+            border-radius: 0 16px 16px 0;
+            margin: 25px 0;
+            font-style: italic;
+        }
+
+        /* Специфические элементы подфункций */
+        #max-content li strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        /* Ссылка в тексте установки */
+        #max-content a:not(.btn-checklist) {
+            color: #246BFD;
+            text-decoration: underline;
+        }
+        #max-content a:not(.btn-checklist):hover {
+            color: #FFFFFF;
+        }
+
+        /* Оформление кнопки чек-листа */
+        .download-checklist-container {
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .btn-checklist {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #000000;
+            background-color: #FFFFFF;
+            padding: 14px 30px;
+            border-radius: 30px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+        }
+
+        .btn-checklist:hover {
+            background-color: #246BFD;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(36, 107, 253, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="statistics.html">Статистика</a>
+            <a href="types.html">Виды мошенничества</a>
+            <a href="hacked.html">Взлом</a>
+            <a href="base.html">База</a>
+            <div class="skebob">
+                <a href="#">Чек-листы</a>
+                <div class="skebob-content">
+                    <div class="skebob-box">
+                        <a href="vk.html">ВК</a>
+                        <a href="tg.html">ТГ</a>
+                        <a href="max.html">Макс</a>
+                    </div>
+                </div>
+            </div>
+            <a href="test.html">Тест</a>
+            <a href="generator.html">Генератор</a>
+            <a href="articles.html">Статьи</a>
+            <a href="unic.html">Калькулятор</a>
+        </nav>
+    </header>
+
+    <!-- Сюда будет импортироваться контент из max.md -->
+    <main class="page-content-container">
+        <div id="max-content">
+            {{ max_article.content|markdown }}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>О сайте</h3>
+                <a href="#">О проекте</a>
+                <a href="#">Контакты</a>
+            </div>
+            <div class="footer-column">
+                <h3>Соцсети</h3>
+                <a href="https://vk.com/feed">Вконтакте</a>
+                <a href="https://web.telegram.org/">Телеграмм</a>
+                <a href="https://web.max.ru/">Макс</a>
+            </div>
+            <div class="footer-column">
+                <h3>Полезные ссылки</h3>
+                <a href="generator.html">Генератор пароля</a>
+                <a href="vk.html">Чек-листы PDF</a>
+                <a href="test.html">Тест</a>
+            </div>
+            <div class="footer-column" class="trigger-desc">
+                <h3>Над проектом работали</h3>
+                <a>Юшков Валерий - разработчик</a>
+                <a>Лимонов Михаил - разработчик</a>
+                <a>Вотинова Мария - дизайнер</a>
+                <a>Пилипчук Таисия - дизайнер</a>
+                <a>Шаламова Мария - аналитик</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2025 Защита в соцсетях. Информация на сайте не является гарантией 100% защиты от мошенников.</p>
+            <p>Telegram* (*принадлежит компании Meta, признанной экстремистской и запрещенной на территории РФ)</p>
+        </div>
+    </footer>
+</body>
+</html>

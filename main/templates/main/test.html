@@ -1,0 +1,272 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+    <title>Тест | Защити свои аккаунты</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="statistics.html">Статистика</a>
+            <a href="types.html">Виды мошенничества</a>
+            <a href="hacked.html">Взлом</a>
+            <a href="base.html">База</a>
+            <div class="skebob">
+                <a href="#">Чек-листы</a>
+                <div class="skebob-content">
+                    <div class="skebob-box">
+                        <a href="vk.html">ВК</a>
+                        <a href="tg.html">ТГ</a>
+                        <a href="max.html">Макс</a>
+                    </div>
+                </div>
+            </div>
+            <a href="test.html">Тест</a>
+            <a href="generator.html">Генератор</a>
+            <a href="articles.html">Статьи</a>
+            <a href="unic.html">Калькулятор</a>
+        </nav>
+    </header>
+
+    <section class="quiz-section">
+        <div class="quiz-header">
+            <h2>Финальный тест</h2>
+            <p>Проверь, насколько ты готов распознавать<br>мошеннические схемы</p>
+        </div>
+
+        <div class="quiz-container">
+            <div class="quiz-question">
+                <h3>Вы получили сообщение от «службы поддержки ВКонтакте» с просьбой перейти по ссылке и подтвердить данные аккаунта, иначе он будет удалён. Что делать?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option">Быстро перейти по ссылке и ввести данные, чтобы сохранить аккаунт</button>
+                    <button class="quiz-option">Ответить на сообщение и спросить, почему аккаунт под угрозой</button>
+                    <button class="quiz-option">Проигнорировать сообщение и проверить статус аккаунта через официальное приложение или сайт</button>
+                    <button class="quiz-option">Переслать сообщение друзьям, чтобы предупредить их</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Какой пароль считается наиболее надёжным для аккаунта в социальной сети?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option">12345678</button>
+                    <button class="quiz-option">ivanov1990</button>
+                    <button class="quiz-option">MyDogBarsik2024!</button>
+                    <button class="quiz-option">7#kL9$mP2@vN5&qR</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Что такое двухфакторная аутентификация (2FA)?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option">Вход в аккаунт с двух разных устройств одновременно</button>
+                    <button class="quiz-option">Дополнительный шаг проверки при входе: код из СМС, приложения или ключа после ввода пароля</button>
+                    <button class="quiz-option">Использование двух разных паролей для одного аккаунта</button>
+                    <button class="quiz-option">Подтверждение личности через видеозвонок с поддержкой</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Вам в личные сообщения пишет «друг» с просьбой срочно перевести 5000 ₽, потому что «потерял карту». Как проверить, действительно ли это ваш друг?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option">Сразу перевести деньги, чтобы помочь</button>
+                    <button class="quiz-option">Попросить скриншот паспорта для подтверждения</button>
+                    <button class="quiz-option">Позвонить или написать другу через другой канал связи (телефон, другой мессенджер)</button>
+                    <button class="quiz-option">Попросить прислать фото с текущей датой</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Вы увидели в соцсети конкурс: «Подпишись, сделай репост и выиграй iPhone! Для получения приза оплати доставку 499 ₽». Что это?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option">Типичная схема мошенничества: после оплаты «приз» не придёт, а данные карты могут быть украдены</button>
+                    <button class="quiz-option">Честный конкурс, просто нужно оплатить логистику</button>
+                    <button class="quiz-option">Легальная акция, если у страницы много подписчиков</button>
+                    <button class="quiz-option">Нормальная практика, можно участвовать</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Вы получили сообщение: «Вы выиграли 100 000 ₽ в лотерею! Для получения приза перейдите по ссылке и введите данные карты». Ваши действия?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option">Быстро ввести данные, пока не истёк срок</button>
+                    <button class="quiz-option">Написать в ответ: «А как я могу получить деньги без карты?»</button>
+                    <button class="quiz-option">Удалить сообщение и заблокировать отправителя</button>
+                    <button class="quiz-option">Переслать сообщение в поддержку соцсети, но сначала перейти по ссылке для «проверки»</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Какую настройку приватности в соцсети следует включить в первую очередь для защиты от нежелательного доступа?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option">Разрешить всем видеть список друзей</button>
+                    <button class="quiz-option">Ограничить видимость профиля и публикаций только для друзей</button>
+                    <button class="quiz-option">Включить геолокацию для всех постов</button>
+                    <button class="quiz-option">Разрешить индексацию профиля поисковиками</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Что делать, если вы случайно ввели пароль от соцсети на подозрительном сайте?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option">Немедленно сменить пароль в официальном приложении и включить 2FA</button>
+                    <button class="quiz-option">Ничего не делать, если аккаунт ещё работает</button>
+                    <button class="quiz-option">Удалить аккаунт и создать новый с тем же паролем</button>
+                    <button class="quiz-option">Написать в поддержку соцсети, но ждать ответа 2 недели</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Какой признак может указывать на фейковый профиль (клон)?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option">Много фотографий и постов за несколько лет</button>
+                    <button class="quiz-option">Аккаунт создан недавно, мало друзей, фото украдены из интернета</button>
+                    <button class="quiz-option">У пользователя есть взаимные друзья с вами</button>
+                    <button class="quiz-option">Профиль заполнен на родном языке</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Вы получили видеосообщение от «родственника» с просьбой срочно перевести деньги. Видео выглядит немного «неестественно». Что это может быть?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option">Плохое качество связи</button>
+                    <button class="quiz-option">Дипфейк — подделка с использованием искусственного интеллекта</button>
+                    <button class="quiz-option">Специальный фильтр в приложении</button>
+                    <button class="quiz-option">Вирус на телефоне</button>
+                </div>
+            </div>
+        </div>
+    <div class="quiz-submit-container">
+            <button id="submit-quiz" class="quiz-option submit-btn">Вывести результат</button>
+        </div>
+
+        <div id="quiz-result" class="quiz-result"></div>
+
+    </div> </section>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>О сайте</h3>
+                <a href="#">О проекте</a>
+                <a href="#">Контакты</a>
+            </div>
+            <div class="footer-column">
+                <h3>Соцсети</h3>
+                <a href="https://vk.com/feed">Вконтакте</a>
+                <a href="https://web.telegram.org/">Телеграмм</a>
+                <a href="https://web.max.ru/">Макс</a>
+            </div>
+            <div class="footer-column">
+                <h3>Полезные ссылки</h3>
+                <a href="generator.html">Генератор пароля</a>
+                <a href="vk.html">Чек-листы PDF</a>
+                <a href="test.html">Тест</a>
+            </div>
+            <div class="footer-column" class="trigger-desc">
+                <h3>Над проектом работали</h3>
+                <a>Юшков Валерий - разработчик</a>
+                <a>Лимонов Михаил - разработчик</a>
+                <a>Вотинова Мария - дизайнер</a>
+                <a>Пилипчук Таисия - дизайнер</a>
+                <a>Шаламова Мария - аналитик</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2025 Защита в соцсетях. Информация на сайте не является гарантией 100% защиты от мошенников.</p>
+            <p>Telegram* (*принадлежит компании Meta, признанной экстремистской и запрещенной на территории РФ)</p>
+        </div>
+    </footer>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    // Индексы правильных ответов (0 - первая кнопка, 1 - вторая и т.д.)
+    // По порядку для 10 ваших вопросов
+    const correctAnswers = [2, 3, 1, 2, 0, 2, 1, 0, 1, 1];
+
+    const questions = document.querySelectorAll('.quiz-question');
+    const submitBtn = document.getElementById('submit-quiz');
+    const resultContainer = document.getElementById('quiz-result');
+
+    // Массив для хранения ответов пользователя (изначально все null)
+    let userAnswers = new Array(questions.length).fill(null);
+
+    // Вешаем обработчик кликов на каждую кнопку ответа
+    questions.forEach((question, qIndex) => {
+        const options = question.querySelectorAll('.quiz-option');
+
+        options.forEach((option, oIndex) => {
+            option.addEventListener('click', () => {
+                // Убираем класс 'selected' у всех кнопок в текущем вопросе
+                options.forEach(opt => opt.classList.remove('selected'));
+                // Добавляем класс 'selected' той, на которую кликнули
+                option.classList.add('selected');
+                // Записываем индекс выбранного ответа в массив
+                userAnswers[qIndex] = oIndex;
+            });
+        });
+    });
+
+    // Обработчик кнопки "Вывести результат"
+    submitBtn.addEventListener('click', () => {
+        // Проверяем, ответил ли пользователь на ВСЕ вопросы
+        if (userAnswers.includes(null)) {
+            alert('Пожалуйста, выберите варианты ответа во всех вопросах!');
+            return;
+        }
+
+        // Подсчитываем правильные ответы
+        let score = 0;
+        userAnswers.forEach((answer, index) => {
+            if (answer === correctAnswers[index]) {
+                score++;
+            }
+        });
+
+        // Считаем процент
+        const percentage = Math.round((score / questions.length) * 100);
+
+        // Определяем текст в зависимости от процента
+        let titleText = '';
+        let descText = '';
+
+        if (percentage <= 25) {
+            titleText = `Ваш результат: ${percentage}%`;
+            descText = 'Материал усвоен плохо. Вы находитесь в зоне высокого риска. Рекомендуем внимательно перечитать разделы про виды мошенничества и базу знаний.';
+        } else if (percentage <= 50) {
+            titleText = `Ваш результат: ${percentage}%`;
+            descText = 'Материал усвоен не полностью. Вы распознаете базовые угрозы, но хитрые схемы могут стать проблемой. Необходимо перечитать статьи на сайте.';
+        } else if (percentage <= 75) {
+            titleText = `Ваш результат: ${percentage}%`;
+            descText = 'Материал усвоен неплохо, но не до конца. Вы знаете основы цифровой гигиены, однако стоит освежить знания о современных методах обмана.';
+        } else if (percentage <= 99) {
+            titleText = `Ваш результат: ${percentage}%`;
+            descText = 'Материал усвоен практически идеально! Ваши аккаунты в надежных руках. Но необходимо закрепить некоторые вещи для 100% уверенности.';
+        } else {
+            titleText = `Идеальный результат: 100%!`;
+            descText = 'Вы — настоящий эксперт по кибербезопасности! Вас невозможно провести ни одной мошеннической схемой. Вы молодцы!';
+        }
+
+        // Вставляем текст в блок результата
+        resultContainer.innerHTML = `
+            <div class="quiz-result-title">${titleText}</div>
+            <div class="quiz-result-desc">${descText}</div>
+        `;
+
+        // Показываем блок с результатом
+        resultContainer.style.display = 'block';
+
+        // Прячем кнопку "Вывести результат"
+        submitBtn.style.display = 'none';
+
+        // Плавно скроллим страницу вниз к результату
+        resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+    <title>Генератор паролей | Защити свои аккаунты</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="statistics.html">Статистика</a>
+            <a href="types.html">Виды мошенничества</a>
+            <a href="hacked.html">Взлом</a>
+            <a href="base.html">База</a>
+            <div class="skebob">
+                <a href="#">Чек-листы</a>
+                <div class="skebob-content">
+                    <div class="skebob-box">
+                        <a href="vk.html">ВК</a>
+                        <a href="tg.html">ТГ</a>
+                        <a href="max.html">Макс</a>
+                    </div>
+                </div>
+            </div>
+            <a href="test.html">Тест</a>
+            <a href="generator.html">Генератор</a>
+            <a href="articles.html">Статьи</a>
+            <a href="unic.html">Калькулятор</a>
+        </nav>
+    </header>
+
+    <section class="generator-section">
+        <h1 class="gen-title">Генератор пароля</h1>
+        <p class="gen-subtitle">Создай пароль, который не взломают</p>
+
+        <div class="generator-container">
+            <div class="gen-group">
+                <div class="gen-length-header">
+                    <label class="gen-label">Длина пароля:</label>
+                    <div id="slider-value-box" class="small-display-box">16</div>
+                </div>
+                <div class="slider-wrapper">
+                    <input type="range" id="password-length" min="4" max="64" value="16">
+                </div>
+            </div>
+
+            <div class="gen-options">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="include-digits" checked>
+                    <span class="custom-checkbox"></span>
+                    цифры
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox" id="include-letters" checked>
+                    <span class="custom-checkbox"></span>
+                    буквы
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox" id="include-symbols" checked>
+                    <span class="custom-checkbox"></span>
+                    спецсимволы
+                </label>
+            </div>
+
+            <div class="gen-action">
+                <button id="generate-btn" class="gen-btn">сгенерировать</button>
+            </div>
+
+            <div class="gen-result-wrapper">
+                <label class="gen-label gen-label-centered">ваш пароль</label>
+                <div id="password-output" class="password-display">Нажмите «сгенерировать»</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>О сайте</h3>
+                <a href="#">О проекте</a>
+                <a href="#">Контакты</a>
+            </div>
+            <div class="footer-column">
+                <h3>Соцсети</h3>
+                <a href="https://vk.com/feed">Вконтакте</a>
+                <a href="https://web.telegram.org/">Телеграмм</a>
+                <a href="https://web.max.ru/">Макс</a>
+            </div>
+            <div class="footer-column">
+                <h3>Полезные ссылки</h3>
+                <a href="generator.html">Генератор пароля</a>
+                <a href="vk.html">Чек-листы PDF</a>
+                <a href="test.html">Тест</a>
+            </div>
+            <div class="footer-column" class="trigger-desc">
+                <h3>Над проектом работали</h3>
+                <a>Юшков Валерий - разработчик</a>
+                <a>Лимонов Михаил - разработчик</a>
+                <a>Вотинова Мария - дизайнер</a>
+                <a>Пилипчук Таисия - дизайнер</a>
+                <a>Шаламова Мария - аналитик</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2025 Защита в соцсетях. Информация на сайте не является гарантией 100% защиты от мошенников.</p>
+            <p>Telegram* (*принадлежит компании Meta, признанной экстремистской и запрещенной на территории РФ)</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lengthSlider = document.getElementById('password-length');
+            const sliderValueBox = document.getElementById('slider-value-box');
+            const btnGenerate = document.getElementById('generate-btn');
+            const outputPassword = document.getElementById('password-output');
+
+            const chkDigits = document.getElementById('include-digits');
+            const chkLetters = document.getElementById('include-letters');
+            const chkSymbols = document.getElementById('include-symbols');
+
+            // Простое обновление цифры внутри квадратного бокса
+            function updateSliderValue() {
+                sliderValueBox.textContent = lengthSlider.value;
+            }
+
+            // Отслеживание ползунка
+            lengthSlider.addEventListener('input', updateSliderValue);
+
+            // Логика генерации
+            function generatePassword() {
+                const length = parseInt(lengthSlider.value);
+                const digits = '0123456789';
+                const letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                const symbols = '!@#$%^&*()_+~`|}{[]:;?><,./-=';
+
+                let pool = '';
+                if (chkDigits.checked) pool += digits;
+                if (chkLetters.checked) pool += letters;
+                if (chkSymbols.checked) pool += symbols;
+
+                if (pool === '') {
+                    outputPassword.textContent = 'Выберите хотя бы один параметр!';
+                    outputPassword.style.color = '#ff6b6b';
+                    return;
+                }
+
+                outputPassword.style.color = '#FFFFFF';
+                let password = '';
+                for (let i = 0; i < length; i++) {
+                    const randomIndex = Math.floor(Math.random() * pool.length);
+                    password += pool[randomIndex];
+                }
+
+                outputPassword.textContent = password;
+            }
+
+            btnGenerate.addEventListener('click', generatePassword);
+        });
+    </script>
+</body>
+</html>

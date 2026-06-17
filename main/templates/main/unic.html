@@ -1,0 +1,459 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+  <title>Калькулятор живучести аккаунта</title>
+
+  <style>
+    .calc-container {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 60px 50px;
+      background: rgba(13, 18, 40, 0.95);
+      border-radius: 28px;
+      border: 1px solid #334155;
+      box-shadow: 0 0 80px rgba(96, 165, 250, 0.15);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.85rem;
+      font-weight: 700;
+      background: white;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: white;
+      font-size: 1.15rem;
+      line-height: 1.6;
+      margin-bottom: 55px;
+    }
+
+    .question-card {
+      background: rgba(20, 27, 52, 0.85);
+      border: 1px solid #475569;
+      border-radius: 18px;
+      padding: 26px 30px;
+      margin-bottom: 18px;
+      transition: all 0.3s ease;
+    }
+    .question-card:hover {
+      border-color: #60a5fa;
+      box-shadow: 0 0 25px rgba(96, 165, 250, 0.2);
+    }
+
+    .question-card label {
+      display: block;
+      margin-bottom: 20px;
+      font-family: 'Intel One Mono', monospace;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 100%;
+      letter-spacing: 0%;
+      color: rgba(255, 255, 255, 0.80);
+    }
+
+    .options {
+      display: flex;
+      gap: 16px;
+    }
+    .option {
+      flex: 1;
+      padding: 14px 32px;
+      border: 2px solid #475569;
+      border-radius: 9999px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      color: #e0e7ff;
+      background: rgba(15, 23, 42, 0.6);
+    }
+    .option:hover {
+      border-color: #60a5fa;
+      background: rgba(96, 165, 250, 0.1);
+    }
+    .option.selected {
+      background: linear-gradient(90deg, #60a5fa, #3b82f6);
+      color: #0f172a;
+      border-color: #60a5fa;
+      box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+    }
+
+    .progress-container {
+      margin: 40px 0;
+      text-align: center;
+      display: none;
+    }
+    .progress-container p {
+      color: white;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+    .progress-bar {
+      height: 16px;
+      background: #1e2937;
+      border-radius: 9999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      width: 0%;
+      transition: width 1.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-radius: 9999px;
+    }
+
+    #calcBtn {
+      width: 568px;
+      height: 98px;
+      background: rgba(136, 144, 163, 0.24);
+      color: #e2e8f0;
+      border: 5px solid rgba(89, 131, 253, 0.97);
+      border-radius: 30px;
+      font-size: 1.35rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 2px 6px 50px 10px rgba(70, 155, 239, 0.25);
+      letter-spacing: 0.5px;
+      display: block;
+      margin: 40px auto;
+    }
+
+    #calcBtn:hover {
+      background: rgba(136, 144, 163, 0.35);
+      border-color: #5983FD;
+      box-shadow: 2px 6px 60px 12px rgba(70, 155, 239, 0.4);
+      transform: translateY(-4px);
+    }
+
+    /* ==================== ИТОГОВЫЙ ЭКРАН ==================== */
+    .result {
+      margin-top: 45px;
+      padding: 90px 50px;
+      background: linear-gradient(145deg, #111827, #0a0f24);
+      border-radius: 28px;
+      text-align: center;
+      display: none;
+      border: 1px solid #334155;
+      box-shadow: 0 0 70px rgba(0, 0, 0, 0.9);
+    }
+
+    .result h2 {
+      color: #e2e8f0;
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    .percentage {
+      font-size: 8.5rem;
+      font-weight: 700;
+      line-height: 1;
+      margin: 10px 0 35px;
+    }
+
+    .congrats, #congrats {
+      font-family: 'Intel One Mono', monospace;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 100%;
+      letter-spacing: 0%;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.70);
+      margin: 25px 0 40px;
+    }
+
+    /* Рекомендации — точно по параметрам Figma */
+    #recommendations,
+    #recommendations ul,
+    #recommendations li {
+      font-family: 'Intel One Mono', monospace;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 100%;
+      letter-spacing: 0%;
+      color: #FFFFFF;
+      text-align: left;
+    }
+
+    #recommendations {
+      margin: 35px auto 50px;
+      max-width: 780px;
+    }
+
+    #recommendations ul {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    #recommendations li {
+      margin: 16px 0;
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .home-link {
+      display: inline-block;
+      width: 480px;
+      height: 48px;
+      font-family: 'Intel One Mono', monospace;
+      font-weight: 500;
+      font-size: 32px;
+      line-height: 100%;
+      letter-spacing: 0%;
+      text-align: center;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding-top: 6px;
+      transition: all 0.4s ease;
+      background: transparent;
+    }
+
+    .home-link:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Цвета по диапазонам */
+    .perfect .percentage   { color: #0FFF2B; text-shadow: 0 0 40px #0FFF2B; }
+    .good .percentage      { color: #0FFFFB; text-shadow: 0 0 40px #0FFFFB; }
+    .medium .percentage    { color: #404CFF; text-shadow: 0 0 40px #404CFF; }
+    .warning .percentage   { color: #FFDB7F; text-shadow: 0 0 40px #FFDB7F; }
+    .danger .percentage    { color: #FF6262; text-shadow: 0 0 40px #FF6262; }
+  </style>
+</head>
+<body>
+  <header>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="statistics.html">Статистика</a>
+            <a href="types.html">Виды мошенничества</a>
+            <a href="hacked.html">Взлом</a>
+            <a href="base.html">База</a>
+            <div class="skebob">
+                <a href="#">Чек-листы</a>
+                <div class="skebob-content">
+                    <div class="skebob-box">
+                        <a href="vk.html">ВК</a>
+                        <a href="tg.html">ТГ</a>
+                        <a href="max.html">Макс</a>
+                    </div>
+                </div>
+            </div>
+            <a href="test.html">Тест</a>
+            <a href="generator.html">Генератор</a>
+            <a href="articles.html">Статьи</a>
+            <a href="unic.html">Калькулятор</a>
+        </nav>
+    </header>
+
+  <div class="calc-container">
+    <h1>КАЛЬКУЛЯТОР ЖИВУЧЕСТИ АККАУНТА</h1>
+    <p class="subtitle">
+      Узнай, насколько твой аккаунт готов к реальным угрозам<br>
+      Ответь на 10 простых вопросов — и мы рассчитаем реальный процент живучести твоего аккаунта<br>
+      Это бесплатно, без регистрации и займёт всего 2 минуты
+    </p>
+
+    <div id="questions"></div>
+
+    <div class="progress-container" id="progressContainer">
+      <p>Анализируем ваш уровень защиты...</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;">
+      <button onclick="calculateSurvival()" id="calcBtn">Оценить живучесть аккаунта</button>
+    </div>
+
+    <div id="result" class="result">
+      <h2>УРОВЕНЬ ЖИВУЧЕСТИ АККАУНТА:</h2>
+      <div id="percentage" class="percentage">0%</div>
+      <p id="congrats" class="congrats"></p>
+      <div id="recommendations"></div>
+      <a href="index.html" class="home-link">Перейти на главную →</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>О сайте</h3>
+                <a href="#">О проекте</a>
+                <a href="#">Контакты</a>
+            </div>
+            <div class="footer-column">
+                <h3>Соцсети</h3>
+                <a href="https://vk.com/feed">Вконтакте</a>
+                <a href="https://web.telegram.org/">Телеграмм</a>
+                <a href="https://web.max.ru/">Макс</a>
+            </div>
+            <div class="footer-column">
+                <h3>Полезные ссылки</h3>
+                <a href="generator.html">Генератор пароля</a>
+                <a href="vk.html">Чек-листы PDF</a>
+                <a href="test.html">Тест</a>
+            </div>
+            <div class="footer-column" class="trigger-desc">
+                <h3>Над проектом работали</h3>
+                <a>Юшков Валерий Олегович</a>
+                <a>Вотинова Мария Анатольевна</a>
+                <a>Лимонов Михаил Федорович</a>
+                <a>Пилипчук Таисия Антоновна</a>
+                <a>Шаламова Мария Алексеевна</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2025 Защита в соцсетях. Информация на сайте не является гарантией 100% защиты от мошенников.</p>
+            <p>Telegram* (*принадлежит компании Meta, признанной экстремистской и запрещенной на территории РФ)</p>
+        </div>
+    </footer>
+
+  <script>
+    const questions = [
+      { q: "Вы используете один и тот же пароль для нескольких важных сервисов?", good: "no", fix: "Используй разный пароль для разных соц.сетей и сервисов" },
+      { q: "У вас включена двухфакторная аутентификация (2FA) на основных аккаунтах?", good: "yes", fix: "Включи двухфакторную аутентификацию везде, где возможно" },
+      { q: "Вы переходите по подозрительным ссылкам от незнакомцев?", good: "no", fix: "Никогда не переходи по ссылкам из сообщений" },
+      { q: "Ваши ответы на секретные вопросы — это реальные личные данные?", good: "no", fix: "Используй выдуманные ответы на секретные вопросы" },
+      { q: "Вы публикуете много личной информации в открытых профилях?", good: "no", fix: "Сократи количество личной информации в публичных профилях" },
+      { q: "Вы часто подключаешься к публичному Wi-Fi без VPN?", good: "no", fix: "Используй VPN при подключении к публичным сетям" },
+      { q: "Вы кликаете на рекламные и «выгодные» предложения в соцсетях?", good: "no", fix: "Будь осторожен с рекламными предложениями" },
+      { q: "Ваш пароль длиннее 8 символов и содержит разный регистр букв, цифры?", good: "yes", fix: "Создай сложный пароль (минимум 12 символов)" },
+      { q: "Вы заходите в соцсети с чужих устройств и не выходите из аккаунта?", good: "no", fix: "Всегда выходи из аккаунта на чужих устройствах" },
+      { q: "Вы никогда не вводили пароль на сайте, куда перешли по ссылке из сообщения?", good: "yes", fix: "Никогда не вводи пароли на сайтах, открытым по ссылкам" }
+    ];
+
+    function renderQuestions() {
+      const container = document.getElementById('questions');
+      container.innerHTML = questions.map((item, i) => `
+        <div class="question-card">
+          <label>${i + 1}. ${item.q}</label>
+          <div class="options">
+            <div class="option" data-value="yes" onclick="selectAnswer(this, ${i})">Да</div>
+            <div class="option" data-value="no" onclick="selectAnswer(this, ${i})">Нет</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectAnswer(el, index) {
+      const options = el.parentElement.children;
+      Array.from(options).forEach(opt => opt.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function calculateSurvival() {
+      const selected = document.querySelectorAll('.option.selected');
+      if (selected.length < questions.length) {
+        alert('Пожалуйста, ответьте на все вопросы!');
+        return;
+      }
+
+      document.getElementById('progressContainer').style.display = 'block';
+      const progressFill = document.getElementById('progressFill');
+      progressFill.style.width = '0%';
+
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 9;
+        progressFill.style.width = Math.min(progress, 100) + '%';
+        if (progress >= 100) {
+          clearInterval(interval);
+          calculateResult();
+        }
+      }, 65);
+    }
+
+    function calculateResult() {
+      const selected = document.querySelectorAll('.option.selected');
+      let score = 0;
+      const mistakes = [];
+
+      selected.forEach((opt, i) => {
+        const answer = opt.getAttribute('data-value');
+        if (answer === questions[i].good) {
+          score += 10;
+        } else {
+          mistakes.push(questions[i].fix);
+        }
+      });
+
+      const percentage = score;
+      const resultDiv = document.getElementById('result');
+      document.getElementById('percentage').textContent = percentage + '%';
+
+      resultDiv.classList.remove('perfect', 'good', 'medium', 'warning', 'danger');
+
+      if (percentage === 100) {
+        resultDiv.classList.add('perfect');
+        document.getElementById('congrats').innerHTML = `Поздравляем! Ваш аккаунт в полной безопасности!`;
+      } else if (percentage >= 80) {
+        resultDiv.classList.add('good');
+        document.getElementById('congrats').innerHTML = `Ты молодец! Аккаунт под хорошей защитой, но кое-что нужно исправить:`;
+      } else if (percentage >= 60) {
+        resultDiv.classList.add('medium');
+        document.getElementById('congrats').innerHTML = `Уже неплохо! Но чтобы сохранить аккаунт и свои данные, нужно кое-что исправить:`;
+      } else if (percentage >= 40) {
+        resultDiv.classList.add('warning');
+        document.getElementById('congrats').innerHTML = `Средний результат. Рекомендуем срочно улучшить защиту:`;
+      } else {
+        resultDiv.classList.add('danger');
+        document.getElementById('congrats').innerHTML = `Аккаунт в опасности!<br>Нужно немедленно исправить:`;
+      }
+
+      let recHTML = '';
+      if (mistakes.length > 0) {
+        recHTML = `<ul>`;
+        mistakes.forEach(fix => {
+          recHTML += `<li>• ${fix}</li>`;
+        });
+        recHTML += `</ul>`;
+      }
+      document.getElementById('recommendations').innerHTML = recHTML;
+
+      document.getElementById('result').style.display = 'block';
+      animateValue('percentage', 0, percentage, 1600);
+
+      setTimeout(() => {
+        document.getElementById('result').scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 700);
+    }
+
+    function animateValue(id, start, end, duration) {
+      const obj = document.getElementById(id);
+      const range = end - start;
+      let current = start;
+      const increment = range / (duration / 16);
+      const timer = setInterval(() => {
+        current += increment;
+        obj.textContent = Math.floor(current) + '%';
+        if (current >= end) {
+          obj.textContent = end + '%';
+          clearInterval(timer);
+        }
+      }, 16);
+    }
+
+    function resetCalculator() {
+      document.getElementById('result').style.display = 'none';
+      document.getElementById('progressContainer').style.display = 'none';
+      document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+    }
+
+    window.onload = renderQuestions;
+  </script>
+</body>
+</html>

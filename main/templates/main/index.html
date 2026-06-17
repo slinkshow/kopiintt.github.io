@@ -1,0 +1,104 @@
+{% load static %}
+{% load markdown_filters %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+    <title>Главная | Защити свои аккаунты</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="statistics.html">Статистика</a>
+            <a href="types.html">Виды мошенничества</a>
+            <a href="hacked.html">Взлом</a>
+            <a href="base.html">База</a>
+            <div class="skebob">
+                <a href="#">Чек-листы</a>
+                <div class="skebob-content">
+                    <div class="skebob-box">
+                        <a href="vk.html">ВК</a>
+                        <a href="tg.html">ТГ</a>
+                        <a href="max.html">Макс</a>
+                    </div>
+                </div>
+            </div>
+            <a href="test.html">Тест</a>
+            <a href="generator.html">Генератор</a>
+            <a href="articles.html">Статьи</a>
+            <a href="unic.html">Калькулятор</a>
+        </nav>
+    </header>
+
+<main>
+    <section class="hero-section">
+        <div class="hero">
+            <div class="badge-container">
+                <span class="badge">New</span>
+                <a href="generator.html" class="password-gen">генератор пароля &rarr;</a>
+            </div>
+
+            <div id="hero-content">
+                {{ hero_article.content|markdown }}
+            </div>
+
+            <div class="cta-buttons">
+                <a href="test.html" class="btn">пройти тест</a>
+                <a href="statistics.html" class="btn">изучить угрозы &nbsp;&rarr;</a>
+            </div>
+            <div class="social-links">
+                <a href="vk.html">Вконтакте</a>
+                <a href="tg.html">Телеграмм</a>
+                <a href="max.html">Макс</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <img src="{% static 'main/image/image_30.png' %}" alt="Фото" width="2900" height="488">
+
+        <div id="steps-content" class="steps-title">
+            {{ steps_article.content|markdown }}
+        </div>
+    </section>
+</main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>О сайте</h3>
+                <a href="#">О проекте</a>
+                <a href="#">Контакты</a>
+            </div>
+            <div class="footer-column">
+                <h3>Соцсети</h3>
+                <a href="https://vk.com/feed">Вконтакте</a>
+                <a href="https://web.telegram.org/">Телеграмм</a>
+                <a href="https://web.max.ru/">Макс</a>
+            </div>
+            <div class="footer-column">
+                <h3>Полезные ссылки</h3>
+                <a href="generator.html">Генератор пароля</a>
+                <a href="vk.html">Чек-листы PDF</a>
+                <a href="test.html">Тест</a>
+            </div>
+            <div class="footer-column" class="trigger-desc">
+                <h3>Над проектом работали</h3>
+                <a>Юшков Валерий - разработчик</a>
+                <a>Лимонов Михаил - разработчик</a>
+                <a>Вотинова Мария - дизайнер</a>
+                <a>Пилипчук Таисия - дизайнер</a>
+                <a>Шаламова Мария - аналитик</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2026 Защита в соцсетях. Информация на сайте не является гарантией 100% защиты от мошенников.</p>
+            <p>Telegram* (*принадлежит компании Meta, признанной экстремистской и запрещенной на территории РФ)</p>
+        </div>
+    </footer>
+</body>
+</html>

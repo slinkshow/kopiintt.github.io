@@ -1,0 +1,2665 @@
+       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap');
+
+        body {
+    background:
+        radial-gradient(circle at top left, rgba(20, 32, 82, 0.22), transparent 35%),
+        radial-gradient(circle at top right, rgba(70, 110, 180, 0.08), transparent 30%),
+        linear-gradient(
+            180deg,
+            #050816 0%,
+            #08101F 45%,
+            #04070F 100%
+        );
+
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+
+    .bg-image,
+    .bg-strip {
+    max-width: 50%;
+    width: 50%;
+    height: auto;
+    object-fit: cover;
+}
+        }
+
+        section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Секция 1 (Герой) --- */
+        .hero-section { min-height: 100vh; }
+        header { width: 100%; max-width: 1600px; padding: 40px 1px 1px 400px; display: flex; justify-content: flex-end; }
+        nav a { margin-left: 40px; font-size: 24px; opacity: 0.8; }
+        nav a:hover { opacity: 1; }
+
+        .hero { text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; max-width: 950px; }
+        .badge-container { display: flex; justify-content: center; align-items: center; margin-bottom: 25px; }
+        .badge { background: #fff; color: #000; padding: 4px 12px; border-radius: 20px; font-weight: 700; margin-right: 15px; font-size: 16px; }
+        .password-gen { font-size: 16px; opacity: 0.9; }
+
+        #hero-content h1 {
+    font-family: 'Playfair Display', serif; /* Возвращаем красивый шрифт засечками */
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 25px 0;
+    text-align: center;
+}
+
+/* Перехватываем тег <p>, который создает Markdown вместо класса .description */
+#hero-content p {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #8E9196;
+    margin-bottom: 50px;
+    margin-left: 70px;
+    text-align: center;
+    width: 100%;
+}
+
+        .cta-buttons { display: flex; justify-content: center; gap: 25px; margin-bottom: 70px; }
+        .btn { padding: 16px 45px; border-radius: 40px; font-size: 21px; background-image: url('images/321.png'); }
+        .btn-outline { border: 1px solid rgba(255, 255, 255, 0.3); }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.1); border-color: #FFFFFF; }
+
+        .social-links { width: 100%; max-width: 1000px; display: flex; justify-content: space-around; padding-bottom: 20px; }
+        .social-links a { font-size: 24px; opacity: 0.6; }
+        .social-links a:hover { opacity: 1; }
+
+        /* Точные отступы между блоками */
+        .margin-111 { margin-top: 111px; }
+        .margin-145 { margin-top: 145px; }
+        .margin-190 { margin-top: 190px; }
+        .margin-92 { margin-top: 92px; }
+        .margin-188 { margin-top: 188px; margin-bottom: 120px; }
+
+        /* --- Секция 2 (3 шага) --- */
+        .steps-title { text-align: center; }
+        .steps-title p { font-size: 24px; opacity: 1; margin-bottom: 10px; margin-top: 0; font-family: "PlayFair Display"; color: white;}
+        .steps-title h2 { font-family: 'Playfair Display', serif; font-size: 56px; margin: 0; }
+
+        .cards-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; width: 100%; margin-top: 40px; }
+        .card { border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 24px; padding: 50px 30px; background: rgba(255, 255, 255, 0.01); text-align: center; }
+        .card h3 { font-size: 32px; font-weight: 500; margin-bottom: 15px; margin-top: 0; }
+        .card p { font-size: 20px; color: #8E9196; line-height: 1.3; margin: 0; }
+
+        /* --- Секция 3 (Статистика) --- */
+        .stats-title { font-family: 'Playfair Display', serif; font-size: 40px; text-align: center; margin-bottom: 80px; margin-top: 0;}
+        .stats-container { display: flex; flex-direction: column; gap: 60px; max-width: 1100px; width: 100%; }
+        .stat-row { display: flex; align-items: flex-start; justify-content: center; gap: 40px; }
+        .stat-number { font-size: 180px; font-weight: 700; color: #E5E7EB; line-height: 0.75; min-width: 480px; text-align: right; letter-spacing: -5px; }
+        .stat-text { font-size: 24px; line-height: 1.2; color: #8E9196; max-width: 450px; padding-top: 15px; }
+
+        /* --- Секция 4 (Таймлайн) --- */
+        .after-hack-title { font-family: 'Playfair Display', serif; font-size: 40px; text-align: center; margin-bottom: 80px; margin-top: 0;}
+        .timeline-box { background-color: #243B96; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 60px; padding: 140px 60px; max-width: 1200px; width: 100%; position: relative; }
+        .timeline-line { height: 2px; background: #0B0F1A; width: calc(100% - 120px); position: absolute; top: 50%; left: 60px; transform: translateY(-50%); z-index: 1;}
+        .timeline-points { display: flex; justify-content: space-between; position: relative; z-index: 2; }
+        .point-wrapper { display: flex; flex-direction: column; align-items: center; width: 160px; position: relative; }
+        .dot { width: 24px; height: 24px; background: #0B0F1A; border-radius: 50%; }
+        .point-text { font-size: 20px; text-align: center; position: absolute; width: 240px; line-height: 1.2; }
+        .point-text b { color: #000000; font-weight: 700; }
+        .point-text.below { top: 45px; }
+        .point-text.above { bottom: 45px; }
+
+        /* --- Секция 5 (Где тебя подстерегают?) --- */
+        .where-header { text-align: center; margin-bottom: 60px; }
+        .where-header h2 { font-family: 'Playfair Display', serif; font-size: 40px; margin: 0; line-height: 1.2; }
+        .where-header p { font-size: 24px; color: rgba(255, 255, 255, 0.6); margin-top: 10px; margin-bottom: 0;}
+
+        .where-content { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; width: 100%; gap: 50px; }
+
+        .chart-container { flex: 1; display: flex; flex-direction: column; align-items: center; }
+        .image-stub img { width: 100%; height: 100%;}
+        .what-to-do { margin-top: 40px; font-size: 20px; color: #FFFFFF; opacity: 0.9; }
+
+        .social-threats { flex: 1; display: flex; flex-direction: column; gap: 40px; }
+        .threat-group h3 { font-size: 32px; font-weight: 500; margin: 0 0 10px 0; }
+        .threat-group p { font-size: 20px; color: #8E9196; line-height: 1.4; margin: 0; white-space: pre-line; }
+
+        /* --- Секция 6 (Что делать при взломе) --- */
+        .hacked-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .hacked-card {
+            flex: 1;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 50px 40px;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hacked-card h2 {
+            font-size: 32px;
+            font-weight: 400;
+            margin: 0 0 40px 0;
+            line-height: 1.3;
+        }
+
+        .hacked-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hacked-list li {
+            display: flex;
+            align-items: flex-start;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.4;
+        }
+
+        .icon-question {
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            background-color: #374151;
+            color: #D1D5DB;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 1px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            h1 { font-size: 44px; }
+            .stat-number { font-size: 100px; min-width: auto; line-height: 1;}
+            .stat-row { flex-direction: column; align-items: center; text-align: center; }
+            .stat-text { padding-top: 0; text-align: center; }
+            .timeline-box { padding: 60px 20px; }
+            .timeline-line { display: none; }
+            .timeline-points { flex-direction: column; gap: 80px; align-items: center; }
+            .point-text { position: static; width: auto; margin: 15px 0;}
+            .where-content { flex-direction: column; text-align: center; }
+            .image-stub { width: 300px; height: 300px; }
+            .cards-container { grid-template-columns: 1fr; }
+            .hacked-container { flex-direction: column; }
+        }
+        .margin-111 { margin-top: 111px; }
+        .margin-145 { margin-top: 145px; }
+        .margin-190 { margin-top: 190px; }
+        .margin-92 { margin-top: 92px; }
+        .margin-188 { margin-top: 188px; }
+        .margin-26 { margin-top: 26px; padding-bottom: 100px; }
+
+        /* --- Стили для предыдущих секций (кратко для структуры) --- */
+        .hero-section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        h1 { font-size: 64px; margin-bottom: 20px; }
+        .steps-title h2 { font-family: 'Playfair Display', serif; font-size: 56px; }
+        .stats-number { font-size: 180px; font-weight: 700; color: #E5E7EB; line-height: 0.8; }
+        .timeline-box { background-color: #243B96; border-radius: 60px; padding: 100px 60px; width: 100%; max-width: 1200px; }
+        .hacked-container { display: flex; gap: 30px; max-width: 900px; width: 100%; }
+        .hacked-card { flex: 1; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 30px; padding: 40px; }
+
+        /* --- СЕКЦИЯ 7: Золотой стандарт безопасности --- */
+        .gold-header { text-align: center; margin-bottom: 50px; }
+        .gold-header h2 { font-family: 'Playfair Display', serif; font-size: 40px; margin: 0; }
+        .gold-header p { font-size: 16px; opacity: 0.6; margin-top: 10px; }
+
+        .gold-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .gold-card {
+            background: #0D1321;
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .gold-card h3 { margin: 20px 0 10px 0; font-weight: 500; }
+        .gold-card p { font-size: 18px; color: #8E9196; line-height: 1.4; margin: 0; }
+
+        /* Специфические размеры заголовков */
+        .card-password h3 { font-size: 40px; }
+        .card-standard h3 { font-size: 32px; }
+
+        /* Заглушки для фото */
+        .img-placeholder {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+        }
+
+        /* Позиционирование в сетке */
+        .card-2fa { grid-column: span 2; flex-direction: row; text-align: left; gap: 30px; }
+        .card-aware { flex-direction: column; justify-content: center; }
+
+        /* Кнопки внизу */
+        .gold-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 50px;
+        }
+
+        .btn-small {
+            font-size: 14px;
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-blue { background: #246BFD; border-color: #246BFD; }
+
+        @media (max-width: 1024px) {
+            .gold-grid { grid-template-columns: 1fr; }
+            .card-2fa { grid-column: span 1; flex-direction: column; text-align: center; }
+            .card-password h3 { font-size: 32px; }
+        }
+        .hero { min-height: 100vh; text-align: center; justify-content: center; }
+        nav a { margin-left: 40px; font-size: 24px; opacity: 0.8; }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 64px; line-height: 1.1; margin: 20px 0; }
+        .hero p { font-size: 20px; opacity: 0.6; max-width: 800px; margin-bottom: 40px; }
+
+        /* --- 3 ШАГА --- */
+        .margin-111 { margin-top: 111px; }
+        .steps-h2 { font-family: 'Playfair Display', serif; font-size: 56px; margin: 0 0 40px 0; }
+        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .step-card { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 40px; text-align: center; }
+        .step-card h3 { font-size: 32px; margin-bottom: 15px; }
+
+        /* --- СТАТИСТИКА --- */
+        .margin-145 { margin-top: 145px; }
+        .stat-row { display: flex; align-items: center; gap: 40px; margin-bottom: 40px; }
+        .stat-num { font-size: 180px; font-weight: 700; min-width: 450px; text-align: right; line-height: 1; }
+        .stat-desc { font-size: 24px; opacity: 0.7; max-width: 400px; }
+
+        /* --- КАРТОЧКИ ВЗЛОМА --- */
+        .margin-188 { margin-top: 188px; }
+        .hacked-grid { display: flex; gap: 30px; max-width: 1000px; width: 100%; }
+        .hacked-card { flex: 1; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 30px; padding: 40px; }
+        .hacked-card h2 { font-size: 32px; font-weight: 400; margin-bottom: 30px; }
+        .hacked-list { list-style: none; padding: 0; margin: 0; }
+        .hacked-list li { font-size: 16px; margin-bottom: 15px; display: flex; align-items: flex-start; opacity: 0.8; }
+
+        /* --- ЗОЛОТОЙ СТАНДАРТ (26px отступ) --- */
+        .margin-26 { margin-top: 26px; }
+        .gold-title { font-family: 'Playfair Display', serif; font-size: 40px; margin: 0; }
+        .gold-sub { font-size: 16px; opacity: 0.6; margin: 10px 0 50px 0; }
+        .gold-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; max-width: 1200px; width: 100%; }
+        .gold-card { background: #0D1321; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .gold-card h3 { font-weight: 500; margin: 20px 0 15px 0; }
+        .gold-card p { font-size: 18px; color: #8E9196; line-height: 1.5; margin: 0; }
+
+        /* Специфические шрифты Золотого стандарта */
+        .card-pass h3 { font-size: 40px; }
+        .card-std h3 { font-size: 32px; }
+        .card-2fa { grid-column: span 2; flex-direction: row; text-align: left; gap: 30px; }
+
+        /* --- НОВАЯ СЕКЦИЯ: ЧЕК-ЛИСТЫ ПО СОЦСЕТЯМ --- */
+        .margin-100 { margin-top: 100px; padding-bottom: 120px; }
+        .check-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; width: 100%; max-width: 1200px; }
+        .check-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 50px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .check-card h3 { font-size: 40px; font-weight: 500; margin: 0 0 30px 0; text-align: left; }
+        .check-list { list-style: none; padding: 0; margin: 0 0 40px 0; flex-grow: 1; }
+        .check-list li {
+            font-size: 15px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            opacity: 0.9;
+            color: #E5E7EB;
+        }
+        .check-list li::before {
+            content: "?";
+            background: rgba(255, 255, 255, 0.1);
+            width: 22px; height: 22px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; margin-right: 15px;
+            font-size: 12px; flex-shrink: 0;
+        }
+
+        /* Кнопка скачать */
+        .btn-download {
+            display: inline-block;
+            background: #FFFFFF;
+            color: #000000;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 20px;
+            text-align: center;
+            width: fit-content;
+            margin: 0 auto;
+        }
+        .btn-download:hover { background: #E5E7EB; }
+
+        /* Цвета кнопок для разных карт (опционально для соответствия макету) */
+        .check-card:nth-child(2) .btn-download { background: white; }
+
+        .img-placeholder {
+            width: 100%; height: 140px; background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(255, 255, 255, 0.2); border-radius: 20px;
+            display: flex; justify-content: center; align-items: center; color: rgba(255, 255, 255, 0.3); font-size: 14px;
+        }
+
+        @media (max-width: 1024px) {
+            .stat-row, .hacked-grid, .gold-grid, .steps-grid, .check-grid { grid-template-columns: 1fr; flex-direction: column; align-items: center; }
+            .check-card { width: 100%; box-sizing: border-box; }
+        }
+     .password-generator-section {
+    margin-top: 457px;
+    padding: 0 20px 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(circle at top left, rgba(20, 32, 82, 0.22), transparent 35%),
+        radial-gradient(circle at top right, rgba(70, 110, 180, 0.08), transparent 30%),
+        linear-gradient(
+            10deg,
+            #050816 0%,
+            #08101F 45%,
+            #04070F 100%
+        )
+}
+
+.password-generator-header h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.password-generator-header p {
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-top: 24px;
+    margin-bottom: 60px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.password-generator-box {
+    width: 100%;
+    max-width: 900px;
+    min-height: 220px;
+    border-radius: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.password-generator-box span {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 1024px) {
+    .password-generator-section {
+        margin-top: 220px;
+
+    }
+
+    .password-generator-header h2 {
+        font-size: 42px;
+    }
+
+    .password-generator-header p {
+        font-size: 20px;
+    }
+
+    .password-generator-box {
+        min-height: 180px;
+    }
+}
+    .site-footer {
+    width: 100%;
+    padding: 120px 20px 60px;
+    box-sizing: border-box;
+    background: #000000;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    margin-top: 80px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 80px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-column h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 18px 0;
+    color: #FFFFFF;
+}
+
+.footer-column a {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 12px;
+    transition: opacity 0.3s ease;
+}
+
+.footer-column a:hover {
+    opacity: 1;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 110px auto 0;
+}
+
+.footer-bottom p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.35);
+    margin: 0;
+}
+
+/* --- Адаптивность --- */
+
+@media (max-width: 1024px) {
+
+    .footer-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .footer-bottom {
+        margin-top: 60px;
+    }
+}
+/* --- СЕКЦИЯ: Генератор паролей --- */
+.generator-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.gen-title {
+    font-family: 'Playfair Display', sans-serif;
+    font-size: 64px;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.gen-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 0 70px 0;
+    text-align: center;
+}
+
+.generator-container {
+    max-width: 600px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+}
+
+.gen-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.gen-length-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.gen-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.5px;
+}
+
+.gen-label-centered {
+    text-align: center;
+    width: 100%;
+    text-transform: lowercase;
+}
+
+/* Маленький квадратный бокс для вывода текущей длины */
+.small-display-box {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}
+
+.slider-wrapper {
+    width: 100%;
+}
+
+/* Ползунок с исправленной ошибкой совместимости */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    outline: none;
+    margin: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.1s ease;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Блок настроек с чекбоксами */
+.gen-options {
+    display: flex;
+    justify-content: flex-start;
+    gap: 40px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #FFFFFF;
+    user-select: none;
+    gap: 12px;
+    text-transform: lowercase;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.custom-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    position: relative;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.checkbox-container:hover input ~ .custom-checkbox {
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.checkbox-container input:checked ~ .custom-checkbox {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+.custom-checkbox::after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid #000000;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-container input:checked ~ .custom-checkbox::after {
+    display: block;
+}
+
+/* Кнопка сгенерировать */
+.gen-action {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.gen-btn {
+    max-width: 280px;
+    width: 100%;
+    min-height: 55px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+}
+
+.gen-btn:hover {
+    background: #FFFFFF;
+    color: #000000;
+    border-color: #FFFFFF;
+    font-weight: 500;
+}
+
+/* Результат */
+.gen-result-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.password-display {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 30px;
+    word-break: break-all;
+    text-align: center;
+    user-select: all;
+}
+
+@media (max-width: 600px) {
+    .gen-title { font-size: 42px; }
+    .gen-subtitle { font-size: 18px; margin-bottom: 40px; }
+    .gen-options { gap: 20px; justify-content: space-between; }
+}
+
+/* Выделенный вариант ответа */
+.quiz-option.selected {
+    background: #FFFFFF;
+    color: #000000;
+    border-color: #FFFFFF;
+    font-weight: 500;
+}
+
+/* Выделенный вариант ответа */
+.quiz-option.selected {
+    background: #FFFFFF;
+    color: #000000;
+    border-color: #FFFFFF;
+    font-weight: 500;
+}
+
+/* Контейнер кнопки "Вывести результат" */
+.quiz-submit-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+    width: 100%;
+}
+
+/* Сама кнопка завершения (стилизована как бокс ответа) */
+.submit-btn {
+    max-width: 350px; /* Делаем ее не на всю ширину, а аккуратной */
+    width: 100%;
+    font-weight: 500;
+}
+
+.submit-btn:hover {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+/* Блок итогового результата */
+.quiz-result {
+    display: none; /* Скрыт до нажатия на кнопку */
+    text-align: center;
+    margin-top: 60px;
+    animation: fadeIn 0.8s ease;
+}
+
+/* Заголовок с процентами (по вашему ТЗ) */
+.quiz-result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+/* Описание результата */
+.quiz-result-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* --- СЕКЦИЯ: Финальный тест (Базовые стили) --- */
+.quiz-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px 60px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Шапка теста */
+.quiz-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.quiz-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    color: #FFFFFF;
+    margin: 0 0 15px 0;
+    font-weight: 700;
+}
+
+.quiz-header p {
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+/* Общий контейнер вопросов */
+.quiz-container {
+    max-width: 800px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Карточка отдельного вопроса */
+.quiz-question {
+    background: rgba(255, 255, 255, 0.03); /* Легкая прозрачная подложка */
+    border: 1px dashed rgba(255, 255, 255, 0.15); /* Пунктирная рамка как в генераторе */
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Текст самого вопроса */
+.quiz-question h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    color: #FFFFFF;
+    margin: 0 0 30px 0;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* Блок с вариантами ответов */
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+/* Кнопка варианта ответа */
+.quiz-option {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 20px 25px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1.4;
+    outline: none;
+}
+
+/* Эффект при наведении (до того как пользователь кликнул) */
+.quiz-option:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Адаптив под мобильные устройства */
+@media (max-width: 600px) {
+    .quiz-header h2 { font-size: 42px; }
+    .quiz-header p { font-size: 18px; }
+    .quiz-question { padding: 25px; }
+    .quiz-question h3 { font-size: 18px; }
+    .quiz-option { font-size: 14px; padding: 15px; }
+}
+/* --- СЕКЦИЯ: Виды мошенничества --- */
+.fraud-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 120px 20px 60px; /* Отступ сверху под шапку */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.fraud-header {
+    text-align: center;
+    max-width: 800px;
+    margin-bottom: 70px;
+}
+
+/* Главный заголовок страницы по ТЗ */
+.fraud-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 20px 0;
+    line-height: 1.2;
+}
+
+/* Подзаголовок страницы по ТЗ */
+.fraud-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Удобная адаптивная сетка для карточек */
+.fraud-grid {
+    max-width: 1000px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Две колонки на десктопе */
+    gap: 30px;
+}
+
+/* Карточки в фирменном стиле сайта (с полупрозрачной dashed-рамкой) */
+.fraud-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 35px;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.fraud-card:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px); /* Легкий интерактивный подъем при наведении */
+}
+
+/* Все заголовки карточек по ТЗ */
+.fraud-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin: 0 0 15px 0;
+}
+
+/* Всё описание карточек по ТЗ */
+.fraud-card p {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Адаптивность для мобильных телефонов */
+@media (max-width: 768px) {
+    .fraud-grid {
+        grid-template-columns: 1fr; /* Перестраиваем карточки в одну колонку */
+        gap: 20px;
+    }
+    .fraud-title {
+        font-size: 32px; /* Чуть уменьшаем заголовки на мобильных */
+    }
+    .fraud-subtitle {
+        font-size: 20px;
+    }
+}
+/* --- СЕКЦИЯ: На чём играют мошенники --- */
+    .psychology-section {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 120px 20px 80px;
+        width: 100%;
+        box-sizing: border-box;
+        overflow: hidden; /* Чтобы фоновый текст не выходил за рамки экрана */
+    }
+
+    .psychology-header {
+        text-align: center;
+        max-width: 850px;
+        margin-bottom: 80px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .psychology-header h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 40px;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin: 0 0 20px 0;
+        line-height: 1.2;
+    }
+
+    .psychology-header p {
+        font-family: 'Inter', sans-serif;
+        font-size: 24px;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 0;
+        line-height: 1.4;
+    }
+
+    /* Фоновый текст слева */
+    .bg-text-wrapper {
+        position: absolute;
+        left: 5%;
+        top: 55%;
+        transform: translateY(-50%);
+        font-family: 'Inter', sans-serif;
+        font-size: 130px;
+        font-weight: 800;
+        line-height: 0.85;
+        color: rgba(70, 110, 180, 0.15); /* Полупрозрачный синеватый оттенок */
+        z-index: 0;
+        letter-spacing: -2px;
+    }
+
+    /* Контейнер для карточек, сдвинут немного вправо */
+    .psychology-content {
+        display: flex;
+        width: 100%;
+        max-width: 1200px;
+        justify-content: flex-end; /* Сдвигаем карточки вправо */
+        position: relative;
+        z-index: 2;
+    }
+
+    .triggers-list {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+        max-width: 650px; /* Ограничиваем ширину списка */
+    }
+
+    .trigger-item {
+        display: flex;
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 40px;
+        padding: 30px 40px;
+        background: rgba(0, 0, 0, 0.2); /* Легкое затемнение карточки */
+        backdrop-filter: blur(5px);
+        transition: border-color 0.3s ease;
+    }
+
+    .trigger-item:hover {
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .trigger-name {
+        font-family: 'Inter', sans-serif;
+        font-size: 30px;
+        font-weight: 500;
+        color: #FFFFFF;
+        width: 150px;
+        flex-shrink: 0;
+    }
+
+    /* Изящная стрелочка между названием и описанием */
+    .trigger-arrow {
+        flex-grow: 1;
+        max-width: 120px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.4);
+        position: relative;
+        margin: 0 30px;
+    }
+
+    .trigger-arrow::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: -4px;
+        width: 8px;
+        height: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-right: 1px solid rgba(255, 255, 255, 0.4);
+        transform: rotate(45deg);
+    }
+
+    .trigger-desc {
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.5;
+        flex: 1;
+    }
+
+    /* --- Адаптивность для телефонов и планшетов --- */
+    @media (max-width: 1024px) {
+        .bg-text-wrapper {
+            font-size: 80px;
+            left: -5%;
+            top: 20%;
+            opacity: 0.5;
+        }
+        .psychology-content {
+            justify-content: center;
+        }
+        .triggers-list {
+            max-width: 800px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .psychology-header h2 { font-size: 32px; }
+        .psychology-header p { font-size: 18px; }
+
+        .trigger-item {
+            flex-direction: column;
+            align-items: flex-start;
+            border-radius: 24px;
+            padding: 25px;
+            gap: 15px;
+        }
+
+        .trigger-arrow { display: none; /* Скрываем стрелку на мобильных */ }
+        .trigger-name { font-size: 24px; width: auto; }
+        .bg-text-wrapper { display: none; /* Убираем фоновый текст на смартфонах */ }
+    }
+/* --- СЕКЦИЯ С ЛИНИЯМИ (Как понять, что взломали) --- */
+.hacked-section {
+    position: relative;
+    overflow: hidden; /* Скрываем всё, что вылезает за края и ломает скролл */
+}
+
+/* Обязательно поднимаем контейнер над линиями */
+.hacked-container {
+    position: relative;
+    z-index: 2;
+    /* Ваши текущие стили для hacked-container остаются */
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 900px;
+    width: 100%;
+}
+
+/* Общий стиль для всех линий */
+.decor-line {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.15); /* Цвет и прозрачность линии */
+    z-index: 0; /* Линии на фоне */
+}
+
+/* --- Вертикальные линии --- */
+.decor-line.v-left,
+.decor-line.v-right {
+    width: 1px;
+    height: 100%; /* На всю высоту секции */
+    top: 0;
+}
+
+/* Ставим линии чуть шире, чем контейнер (900px / 2 = 450px + отступ 30px = 480px) */
+.decor-line.v-left {
+    left: calc(50% - 480px);
+}
+
+.decor-line.v-right {
+    right: calc(50% - 480px);
+}
+
+/* --- Горизонтальные линии --- */
+.decor-line.h-top,
+.decor-line.h-bottom {
+    height: 1px;
+    width: 100vw; /* На всю ширину экрана */
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.decor-line.h-top {
+    top: 30px; /* Отступ от верха секции */
+}
+
+.decor-line.h-bottom {
+    bottom: 30px; /* Отступ от низа секции */
+}
+
+/* --- Адаптивность для линий --- */
+@media (max-width: 1024px) {
+    /* На планшетах прижимаем вертикальные линии ближе к краям */
+    .decor-line.v-left { left: 20px; }
+    .decor-line.v-right { right: 20px; }
+}
+
+@media (max-width: 768px) {
+    /* На телефонах сетка будет создавать грязь, поэтому лучше её скрыть */
+    .decor-line {
+        display: none;
+    }
+    .hacked-section {
+        padding: 40px 20px;
+    }
+}
+/* --- СЕКЦИЯ: Перед тем как нажать — проверь --- */
+.check-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.check-header {
+    text-align: center;
+    max-width: 850px;
+    margin-bottom: 60px;
+}
+
+.check-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 20px 0;
+    line-height: 1.2;
+}
+
+.check-header p {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.check-container {
+    display: flex;
+    gap: 40px;
+    max-width: 1100px;
+    width: 100%;
+}
+
+.check-card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03); /* Полупрозрачный фон под общий стиль */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 32px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.check-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0 0 30px 0;
+}
+
+/* Стилизация заголовков колонок */
+.card-bad h3 {
+    color: #FF5A5A; /* Приглушенный красный для "Не делай так" */
+}
+
+.card-good h3 {
+    color: #5AFF5A; /* Приглушенный зеленый для "Делай так" */
+}
+
+.check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.check-list li {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+/* Иконки чекбоксов/крестиков перед текстом */
+.check-icon {
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.card-bad .check-icon {
+    color: #FF5A5A;
+}
+
+.card-good .check-icon {
+    color: #5AFF5A;
+}
+
+/* Ховер-эффект для интерактивности */
+.check-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* --- Адаптивность для мобильных устройств --- */
+@media (max-width: 900px) {
+    .check-container {
+        flex-direction: column; /* Карточки встают друг под друга */
+        gap: 25px;
+    }
+
+    .check-header h2 {
+        font-size: 34px;
+    }
+
+    .check-card h3 {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .check-card {
+        padding: 30px 25px;
+    }
+}
+.palundra {
+    padding-top: 30px;
+}
+
+
+/* 1. Контейнер — облегает строго текст */
+.skebob {
+    position: relative;
+    display: inline-block;
+}
+
+/* 2. Скрытая область — привязываем строго к левому краю слова */
+.skebob-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 35px; /* Выравниваем ровно по началу слова "Чек-листы" */
+    padding-top: 12px; /* Невидимый мост вниз */
+    z-index: 100;
+}
+
+/* 3. Видимый бокс — возвращаем компактный стиль и идеальные углы */
+.skebob-box {
+    background: #08101F;
+    border: 1px solid rgba(70, 110, 180, 0.2);
+    border-radius: 8px;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    min-width: 130px; /* Компактный размер */
+    margin: 1px;
+    padding-left: 0;
+}
+
+/* 4. Внутренние ссылки */
+.skebob-box a {
+    margin: 0 !important;
+    padding: 10px 16px !important;
+    width: 100%;
+    box-sizing: border-box;
+
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Эффект наведения */
+.skebob-box a:hover {
+    background: rgba(70, 110, 180, 0.15);
+    color: #FFFFFF;
+}
+
+/* Линия-разделитель */
+.skebob-box a:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Активация меню */
+.skebob:hover .skebob-content {
+    display: block;
+}
+/* ==========================================================================
+   СЕКЦИЯ "3 ШАГА" (Чистый Markdown)
+   ========================================================================== */
+
+#steps-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 30px;
+    row-gap: 0; /* Строго 0, чтобы половинки карточек слиплись без щелей */
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+}
+
+/* --- Главные заголовки секции (растягиваем на всю ширину) --- */
+
+/* Надпись "3 шага" (самый первый абзац) */
+#steps-content p:nth-of-type(1) {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 24px;
+    opacity: 0.8;
+    margin: 0 0 10px 0;
+    font-family: "Inter";
+}
+
+/* "Сделай, пока не взломали" */
+#steps-content h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    margin: 0 0 40px 0;
+}
+
+/* --- ВЕРХНЯЯ половина карточек (Заголовки со ссылками) --- */
+#steps-content h3 {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: none; /* Убиваем нижнюю рамку, чтобы убрать ту самую линию */
+    border-radius: 24px 24px 0 0;
+    padding: 50px 30px 10px 30px;
+    margin: 0;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 500;
+}
+
+#steps-content h3 a {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+/* --- НИЖНЯЯ половина карточек (Описания) --- */
+/* (n+2) означает: берем все абзацы, кроме самого первого "3 шага" */
+#steps-content p:nth-of-type(n+2) {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: none; /* Убиваем верхнюю рамку, чтобы бесшовно слиться с h3 */
+    border-radius: 0 0 24px 24px;
+    padding: 0 30px 50px 30px;
+    margin: 0;
+    text-align: center;
+    font-size: 20px;
+    color: #8E9196;
+    line-height: 1.3;
+}
+
+/* --- ЖЕСТКАЯ РАССТАНОВКА ПО СТОЛБЦАМ --- */
+
+/* Карточка 1 */
+#steps-content h3:nth-of-type(1) { grid-column: 1; grid-row: 3; }
+#steps-content p:nth-of-type(2)  { grid-column: 1; grid-row: 4; }
+
+/* Карточка 2 */
+#steps-content h3:nth-of-type(2) { grid-column: 2; grid-row: 3; }
+#steps-content p:nth-of-type(3)  { grid-column: 2; grid-row: 4; }
+
+/* Карточка 3 */
+#steps-content h3:nth-of-type(3) { grid-column: 3; grid-row: 3; }
+#steps-content p:nth-of-type(4)  { grid-column: 3; grid-row: 4; }
+
+/* Скрываем случайные линии --- из Markdown */
+#steps-content hr { display: none; }
+
+/* Полная адаптивность для мобильных экранов */
+@media (max-width: 992px) {
+    #steps-content {
+        grid-template-columns: 1fr;
+        gap: 0; /* Контролируем отступы через margin */
+    }
+
+    #steps-content h3 {
+        grid-row: auto;
+        grid-column: 1 !important;
+        margin-top: 30px;
+    }
+
+    #steps-content h3 + p {
+        grid-row: auto;
+        grid-column: 1 !important;
+        margin-bottom: 10px;
+    }
+}
+/* ==========================================================================
+   СЕКЦИЯ "СТАТИСТИКА" (Чистый Markdown)
+   ========================================================================== */
+
+#statistics-content {
+    display: grid;
+    grid-template-columns: 480px 1fr;
+    column-gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 100px;
+}
+
+/* Растягиваем заголовки, разделители и таймлайн на всю ширину сетки */
+#statistics-content h2,
+#statistics-content hr,
+#statistics-content ul {
+    grid-column: 1 / -1;
+}
+
+/* Скрываем полоску "---" из Markdown, используем ее как невидимый пробел */
+#statistics-content hr {
+    display: none;
+}
+
+/* --- БЛОК 1: Крупные цифры --- */
+
+/* Заголовок "Ты следующий?" */
+#statistics-content h2:nth-of-type(1) {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    text-align: center;
+    margin: 0 0 80px 0;
+}
+
+/* Сами цифры (Левая колонка) */
+#statistics-content h3 {
+    grid-column: 1;
+    font-size: 180px;
+    font-weight: 700;
+    color: #E5E7EB;
+    line-height: 0.75;
+    text-align: right;
+    letter-spacing: -5px;
+    margin: 0 0 60px 0;
+}
+
+/* Описание под цифрами (Правая колонка) */
+#statistics-content h3 + p {
+    grid-column: 2;
+    font-size: 24px;
+    line-height: 1.2;
+    color: #8E9196;
+    max-width: 450px;
+    padding-top: 15px; /* Выравнивание по базовой линии цифры */
+    margin: 0 0 60px 0;
+}
+
+/* --- БЛОК 2: Таймлайн взлома --- */
+
+/* Заголовок "Что происходит после взлома" */
+#statistics-content h2:nth-of-type(2) {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    text-align: center;
+    margin: 130px 0 80px 0;
+}
+
+/* Контейнер таймлайна (синий фон) */
+#statistics-content ul {
+    background-color: #243B96;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 60px;
+    padding: 80px 60px;
+    margin: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    align-items: center;
+    position: relative;
+}
+
+/* Центральная черная линия */
+#statistics-content ul::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 60px;
+    right: 60px;
+    height: 2px;
+    background: #0B0F1A;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+/* Карточки с текстом (формируются из тегов <li>) */
+#statistics-content li {
+    position: relative;
+    z-index: 2;
+    font-size: 20px;
+    line-height: 1.2;
+    text-align: center;
+    color: #FFFFFF;
+    width: 100%;
+    max-width: 160px;
+    justify-self: center;
+    align-self: center; /* Центрируем всё идеально по линии */
+}
+
+/* Жирный текст в таймлайне (звездочки Markdown) */
+#statistics-content li strong {
+    color: #000000;
+    font-weight: 700;
+}
+
+/* Сами черные точки */
+#statistics-content li::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #0B0F1A;
+    border-radius: 50%;
+    left: 50%;
+}
+
+/* Сдвигаем нечетные пункты ВНИЗ */
+#statistics-content li:nth-child(odd) {
+    transform: translateY(60px);
+}
+/* Компенсируем сдвиг, возвращая точку на линию */
+#statistics-content li:nth-child(odd)::after {
+    top: -60px;
+    transform: translate(-50%, -50%);
+}
+
+/* Сдвигаем четные пункты ВВЕРХ */
+#statistics-content li:nth-child(even) {
+    transform: translateY(-60px);
+}
+/* Компенсируем сдвиг, возвращая точку на линию */
+#statistics-content li:nth-child(even)::after {
+    bottom: -60px;
+    transform: translate(-50%, 50%);
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 1024px) {
+    #statistics-content {
+        grid-template-columns: 1fr;
+    }
+
+    #statistics-content h3 {
+        font-size: 100px;
+        text-align: center;
+        margin: 0 0 10px 0;
+        letter-spacing: normal;
+    }
+
+    #statistics-content h3 + p {
+        text-align: center;
+        padding-top: 0;
+        margin: 0 auto 60px auto;
+    }
+
+    /* Мобильный таймлайн (схлопываем в вертикальный) */
+    #statistics-content ul {
+        grid-template-columns: 1fr;
+        padding: 60px 20px;
+        gap: 80px;
+    }
+
+    #statistics-content ul::before {
+        display: none; /* Убираем линию */
+    }
+
+    #statistics-content li {
+        transform: none !important; /* Отключаем шахматный порядок */
+        max-width: 100%;
+    }
+
+    /* Переносим точки аккуратно над текстом */
+    #statistics-content li::after {
+        top: -40px !important;
+        bottom: auto !important;
+        transform: translateX(-50%) !important;
+    }
+}
+/* ==========================================================================
+   СЕКЦИЯ "ВИДЫ МОШЕННИЧЕСТВА" (Пуленепробиваемый Markdown - Финал)
+   ========================================================================== */
+
+#types-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px;
+    row-gap: 0 !important;
+    grid-auto-flow: dense;
+    align-items: stretch;
+    max-width: 1000px;
+    width: 100%;
+    margin: 120px auto 60px auto;
+}
+
+#types-content > * {
+    grid-column: 1 / -1;
+}
+
+/* --- ШАПКА --- */
+#types-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-align: center;
+    margin: 0 0 20px 0;
+}
+#types-content > p:first-of-type {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 0 70px 0;
+    /* Убиваем любые случайные рамки и фоны на подзаголовке */
+    background: transparent !important;
+    border: none !important;
+}
+
+/* --- ВЕРХНЯЯ ЧАСТЬ КАРТОЧКИ (H3) --- */
+#types-content h3 {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: none !important;
+    border-radius: 16px 16px 0 0;
+    padding: 30px 30px 0 30px;
+    margin: 0 !important;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #FFFFFF;
+    /* Больше никакого жесткого height, Grid растянет всё сам */
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+/* --- НИЖНЯЯ ЧАСТЬ КАРТОЧКИ (P) --- */
+#types-content h3 + p {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: none !important;
+    border-radius: 0 0 16px 16px;
+    padding: 15px 30px 30px 30px;
+
+    margin-top: -1px !important; /* Убиваем линию между блоками */
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    margin-bottom: 30px !important; /* 👈 ВОЗВРАЩАЕТ ОТСТУП МЕЖДУ КАРТОЧКАМИ */
+
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.4;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+/* --- МАГИЯ НАВЕДЕНИЯ (СТРОГО ТОЛЬКО НА КАРТОЧКИ) --- */
+/* Работает исключительно для h3 и связанного с ним текста.
+   Подзаголовок страницы больше подсвечиваться не будет! */
+#types-content h3:hover,
+#types-content h3:has(+ p:hover) {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+#types-content h3:hover + p,
+#types-content h3 + p:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* --- РАСПРЕДЕЛЕНИЕ КАРТОЧЕК --- */
+#types-content h3:nth-of-type(odd),
+#types-content h3:nth-of-type(odd) + p { grid-column: 1; }
+
+#types-content h3:nth-of-type(even),
+#types-content h3:nth-of-type(even) + p { grid-column: 2; }
+
+/* --- РАЗДЕЛИТЕЛЬ --- */
+#types-content hr {
+    border: none;
+    height: 100px;
+    margin: 0;
+}
+
+/* --- ВТОРАЯ СЕКЦИЯ: ШАПКА --- */
+#types-content h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+}
+#types-content h2 + p {
+    text-align: center;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0 0 60px 0;
+    background: transparent !important;
+    border: none !important;
+}
+
+/* --- ВТОРАЯ СЕКЦИЯ: ЛЕВАЯ КОЛОНКА --- */
+#types-content p:has(img) {
+    grid-column: 1;
+    grid-row: span 6; /* 👈 МАГИЯ: Заставляем картинку занимать 6 строк, чтобы она НЕ растягивала текст справа! */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    align-self: start;
+}
+#types-content p img {
+    width: 100%;
+    max-width: 500px;
+}
+#types-content p:has(a[href="hacked.html"]) {
+    grid-column: 1;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding-top: 20px;
+}
+#types-content p:has(a[href="hacked.html"]) a {
+    font-size: 20px;
+    color: #FFFFFF;
+    opacity: 0.9;
+    text-decoration: none;
+}
+
+/* --- ВТОРАЯ СЕКЦИЯ: ПРАВАЯ КОЛОНКА (УГРОЗЫ) --- */
+#types-content h4 {
+    grid-column: 2;
+    font-size: 32px;
+    font-weight: 500;
+    margin: 0 !important;
+    align-self: end; /* Прижимаем заголовок вниз, чтобы он был вплотную к описанию */
+}
+#types-content h4 + p {
+    grid-column: 2;
+    font-size: 20px;
+    color: #8E9196;
+    line-height: 1.4;
+    margin: 5px 0 30px 0 !important; /* 👈 Идеально ровный отступ от H4 (5px) и до следующего блока (30px) */
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    align-self: start; /* Прижимаем текст вверх, вплотную к H4 */
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 768px) {
+    #types-content { grid-template-columns: 1fr; }
+    #types-content > * { grid-column: 1 !important; grid-row: auto !important; }
+    #types-content p:has(img) { margin-bottom: 30px; }
+    #types-content p:has(a[href="hacked.html"]) { margin-bottom: 50px; padding-top: 0; }
+}
+/* ==========================================================================
+   СЕКЦИЯ "ВЗЛОМ" (Чистый Markdown с CSS-переменными)
+   ========================================================================== */
+
+#hacked-content {
+    /* --- ПЕРЕМЕННЫЕ СЕКЦИИ --- */
+    --h-border: rgba(255, 255, 255, 0.2);
+    --h-border-hover: rgba(255, 255, 255, 0.5);
+    --h-text-main: #FFFFFF;
+    --h-text-muted: rgba(255, 255, 255, 0.8);
+    --h-text-sub: rgba(255, 255, 255, 0.7);
+    --h-bg-card: rgba(0, 0, 0, 0.2);
+    --h-font-title: 'Playfair Display', serif;
+    --h-font-text: 'Inter', sans-serif;
+    --h-radius-card: 30px;
+    --h-radius-trigger: 40px;
+
+    /* Градиент для декоративных линий */
+    --h-line-color: rgba(255, 255, 255, 0.15);
+    --h-line-grad: linear-gradient(var(--h-line-color), var(--h-line-color));
+
+    /* --- СЕТКА И ФОН --- */
+    width: 100%;
+    max-width: 100vw;
+    display: grid;
+    grid-template-columns: 1fr minmax(300px, 435px) minmax(300px, 435px) 1fr;
+    column-gap: 30px;
+    margin: 188px auto 0;
+    padding-top: 80px;
+    padding-bottom: 80px;
+
+    /* Рисуем декоративные линии через переменные */
+    background-image: var(--h-line-grad), var(--h-line-grad), var(--h-line-grad), var(--h-line-grad);
+    background-size: 100% 1px, 100% 1px, 1px 650px, 1px 650px;
+    background-position: center 30px, center 650px, calc(50% - 495px) 0, calc(50% + 495px) 0;
+    background-repeat: no-repeat;
+}
+
+/* --- СЕКЦИЯ 1: КАРТОЧКИ --- */
+#hacked-content > h2 {
+    border: 1px solid var(--h-border);
+    border-bottom: none !important;
+    border-radius: var(--h-radius-card) var(--h-radius-card) 0 0;
+    padding: 50px 40px 0 40px;
+    margin: 0;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--h-text-main);
+    box-sizing: border-box;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+#hacked-content > h2:nth-of-type(1) { grid-column: 2; grid-row: 1; }
+#hacked-content > h2:nth-of-type(2) { grid-column: 3; grid-row: 1; }
+
+#hacked-content > ul:nth-of-type(1),
+#hacked-content > ul:nth-of-type(2) {
+    border: 1px solid var(--h-border);
+    border-top: none !important;
+    border-radius: 0 0 var(--h-radius-card) var(--h-radius-card);
+    padding: 30px 40px 50px 40px;
+    margin: -1px 0 0 0; /* Фикс разрыва рамки */
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+    height: calc(100% + 1px);
+    position: relative;
+    z-index: 1;
+}
+#hacked-content > ul:nth-of-type(1) { grid-column: 2; grid-row: 2; }
+#hacked-content > ul:nth-of-type(2) { grid-column: 3; grid-row: 2; }
+
+/* Элементы списка в карточках */
+#hacked-content > ul:nth-of-type(1) li,
+#hacked-content > ul:nth-of-type(2) li {
+    display: flex;
+    align-items: flex-start;
+    font-size: 16px;
+    color: var(--h-text-muted);
+}
+#hacked-content > ul:nth-of-type(1) li::before,
+#hacked-content > ul:nth-of-type(2) li::before {
+    content: '?';
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    background-color: #374151;
+    color: #D1D5DB;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+    font-size: 12px;
+    margin-top: 1px;
+}
+
+/* Разделитель "---" */
+#hacked-content > hr {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    border: none;
+    height: 160px;
+    margin: 0;
+}
+
+/* --- СЕКЦИЯ 2: ПСИХОЛОГИЯ --- */
+#hacked-content > h1 {
+    grid-column: 2 / 4;
+    grid-row: 4;
+    text-align: center;
+    font-family: var(--h-font-title);
+    font-size: 40px;
+    color: var(--h-text-main);
+    margin: 50px 0 20px 0;
+    z-index: 2;
+    position: relative;
+}
+#hacked-content > h1 + p {
+    grid-column: 2 / 4;
+    grid-row: 5;
+    text-align: center;
+    font-family: var(--h-font-text);
+    font-size: 24px;
+    color: var(--h-text-sub);
+    margin: 0 0 80px 0;
+    z-index: 2;
+    position: relative;
+}
+
+/* Фоновый текст PANIC FEAR TRUST */
+#hacked-content > blockquote {
+    grid-column: 1 / 3;
+    grid-row: 6;
+    align-self: center;
+    justify-self: end;
+    font-family: var(--h-font-text);
+    font-size: 130px;
+    font-weight: 800;
+    line-height: 0.85;
+    color: var(--h-line-color);
+    margin: 0 300px 0 0;
+    padding: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Список триггеров */
+#hacked-content > ul:nth-of-type(3) {
+    grid-column: 2 / 4;
+    grid-row: 6;
+    justify-self: end;
+    width: 100%;
+    max-width: 650px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    position: relative;
+    z-index: 2;
+}
+#hacked-content > ul:nth-of-type(3) li {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--h-border);
+    border-radius: var(--h-radius-trigger);
+    padding: 30px 40px;
+    background: var(--h-bg-card);
+    backdrop-filter: blur(5px);
+    font-family: var(--h-font-text);
+    font-size: 15px;
+    color: var(--h-text-muted);
+    transition: border-color 0.3s ease;
+}
+#hacked-content > ul:nth-of-type(3) li:hover {
+    border-color: var(--h-border-hover);
+}
+
+/* Жирное название (Страх, Срочность) */
+#hacked-content > ul:nth-of-type(3) li strong {
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--h-text-main);
+    width: 150px;
+    flex-shrink: 0;
+    margin-right: 120px;
+    position: relative;
+}
+
+/* Стрелочки */
+#hacked-content > ul:nth-of-type(3) li strong::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.4);
+    right: -90px;
+    top: 50%;
+}
+#hacked-content > ul:nth-of-type(3) li::before {
+    content: '';
+    position: absolute;
+    left: 280px;
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    border-right: 1px solid rgba(255, 255, 255, 0.4);
+    transform: rotate(45deg);
+    margin-top: -1px;
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 1024px) {
+    #hacked-content {
+        grid-template-columns: 1fr;
+        background-image: none;
+        padding-top: 40px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    #hacked-content > * { grid-column: 1 !important; }
+    #hacked-content > h2:nth-of-type(2) { grid-row: 3; margin-top: 30px; }
+    #hacked-content > ul:nth-of-type(2) { grid-row: 4; }
+    #hacked-content > hr { grid-row: 5; height: 60px; }
+    #hacked-content > h1 { grid-row: 6; font-size: 32px; margin-top: 0; }
+    #hacked-content > h1 + p { grid-row: 7; font-size: 18px; margin-bottom: 40px; }
+    #hacked-content > blockquote {
+        grid-row: 8;
+        font-size: 80px;
+        text-align: center;
+        justify-self: center;
+        margin: 0 0 20px 0;
+        opacity: 0.5;
+    }
+    #hacked-content > ul:nth-of-type(3) { grid-row: 9; max-width: 100%; }
+    #hacked-content > ul:nth-of-type(3) li {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+        gap: 15px;
+        border-radius: 24px;
+    }
+    #hacked-content > ul:nth-of-type(3) li strong { margin-right: 0; font-size: 24px; width: auto; }
+    #hacked-content > ul:nth-of-type(3) li strong::after,
+    #hacked-content > ul:nth-of-type(3) li::before { display: none; }
+}
+/* --- Основной контейнер --- */
+#base-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: 'Inter', sans-serif;
+    color: #FFFFFF;
+
+    /* Используем Grid для возможности разбить нижние списки на колонки */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px; /* Отступ только между колонками */
+    row-gap: 0; /* Строго 0, отступы по вертикали делаем через margin */
+}
+
+/* По умолчанию все элементы занимают обе колонки (на всю ширину) */
+#base-content > * {
+    grid-column: 1 / -1;
+}
+
+/* --- Главные заголовки и описания --- */
+#base-content h2 {
+    text-align: center;
+    font-size: 40px;
+    font-weight: 2px;
+    margin: 50px 0 10px 0;
+    font-family: "Playfair Dislpay";
+}
+
+#base-content h2 + p {
+    text-align: center;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 40px;
+}
+
+/* =========================================
+   СЕКЦИЯ 1: ВОССТАНОВЛЕНИЕ БЛОКОВ (КАРТОЧЕК)
+   Визуально "склеиваем" h3, img и p в единый блок
+========================================= */
+
+/* Общий фон и боковые рамки для первых 5 блоков */
+#base-content h3:nth-of-type(-n+5),
+#base-content h3:nth-of-type(-n+5) + p,
+#base-content h3:nth-of-type(-n+5) + img,
+#base-content h3:nth-of-type(-n+5) + p + img,
+#base-content h3:nth-of-type(-n+5) + img + p {
+    background: rgba(20, 32, 82, 0.4);
+    border-left: 1px solid rgba(70, 110, 180, 0.3);
+    border-right: 1px solid rgba(70, 110, 180, 0.3);
+    margin: 0 auto;
+    width: 100%;
+    max-width: 800px;
+    box-sizing: border-box;
+    padding-left: 40px;
+    padding-right: 40px;
+    backdrop-filter: blur(10px);
+}
+
+/* Верхняя часть блока (Заголовок) */
+#base-content h3:nth-of-type(-n+5) {
+    border-top: 1px solid rgba(70, 110, 180, 0.3);
+    border-radius: 20px 20px 0 0;
+    padding-top: 25px;
+    padding-bottom: 10px;
+    margin-top: 25px; /* Отступ между самими карточками */
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Текст внутри блока */
+#base-content h3:nth-of-type(-n+5) + p,
+#base-content h3:nth-of-type(-n+5) + img + p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    padding-bottom: 10px;
+}
+
+/* Изображения внутри блока */
+#base-content h3:nth-of-type(-n+5) + img,
+#base-content h3:nth-of-type(-n+5) + p + img {
+    max-width: 60px;
+    display: block;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Нижняя часть блока (Закругление и нижняя рамка) */
+/* Автоматически определяем последний элемент в блоке, чтобы его закруглить */
+#base-content h3:nth-of-type(-n+5) + p:not(:has(+ img)),
+#base-content h3:nth-of-type(-n+5) + img + p,
+#base-content h3:nth-of-type(-n+5) + p + img {
+    border-bottom: 1px solid rgba(70, 110, 180, 0.3);
+    border-radius: 0 0 20px 20px;
+    padding-bottom: 25px;
+}
+
+/* --- Ссылки (проверить себя, чек-листы) --- */
+#base-content > p:has(a) {
+    text-align: center;
+    margin-top: 40px;
+}
+
+#base-content a {
+    display: inline-block;
+    margin: 0 10px;
+    padding: 12px 24px;
+    background: rgba(70, 110, 180, 0.15);
+    border: 1px solid rgba(70, 110, 180, 0.4);
+    border-radius: 8px;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+#base-content a:hover {
+    background: rgba(70, 110, 180, 0.3);
+    border-color: rgba(70, 110, 180, 0.6);
+}
+
+/* Разделитель (---) */
+#base-content hr {
+    border: none;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    width: 100%;
+    margin: 60px 0;
+}
+
+/* =========================================
+   СЕКЦИЯ 2: СПИСКИ В ДВЕ КОЛОНКИ СЛЕВА И СПРАВА
+========================================= */
+
+/* Жестко отправляем "Не делай так" в левую колонку (grid-column: 1) */
+#base-content > h3:nth-of-type(6) {
+    grid-column: 1;
+    grid-row: 50; /* Фиксированная строка, чтобы заголовки были на одном уровне */
+    color: #FF4C4C;
+}
+#base-content > ul:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 51;
+}
+
+/* Жестко отправляем "Делай так" в правую колонку (grid-column: 2) */
+#base-content > h3:nth-of-type(7) {
+    grid-column: 2;
+    grid-row: 50;
+    color: #4CAF50;
+}
+#base-content > ul:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 51;
+}
+
+/* Стилизация карточек для списков (склеиваем h3 сверху и ul снизу) */
+#base-content > h3:nth-of-type(6),
+#base-content > h3:nth-of-type(7) {
+    background: rgba(20, 32, 82, 0.4);
+    border: 1px solid rgba(70, 110, 180, 0.3);
+    border-bottom: none; /* Убираем границу между заголовком и списком */
+    border-radius: 32px 32px 0 0;
+    margin: 0;
+    padding: 30px 40px 10px 40px;
+    font-size: 24px;
+    font-weight: 700;
+    backdrop-filter: blur(10px);
+}
+
+#base-content > ul {
+    background: rgba(20, 32, 82, 0.4);
+    border: 1px solid rgba(70, 110, 180, 0.3);
+    border-top: none; /* Убираем границу между заголовком и списком */
+    border-radius: 0 0 32px 32px;
+    padding: 10px 40px 40px 40px;
+    margin: 0 0 40px 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    backdrop-filter: blur(10px);
+}
+
+#base-content > ul li {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: flex-start;
+    line-height: 1.4;
+}
+
+/* Иконки чек-листов (крестики и галочки) */
+#base-content > ul:nth-of-type(1) li::before {
+    content: '✖';
+    color: #FF4C4C;
+    font-weight: 700;
+    margin-right: 16px;
+    font-size: 20px;
+}
+
+#base-content > ul:nth-of-type(2) li::before {
+    content: '✔';
+    color: #4CAF50;
+    font-weight: 700;
+    margin-right: 16px;
+    font-size: 20px;
+}
+
+/* Адаптивность для телефонов - выключаем колонки на маленьких экранах */
+@media (max-width: 768px) {
+    #base-content {
+        display: block; /* Сбрасываем Grid, чтобы на телефоне блоки шли друг за другом */
+    }
+}
+/* =========================================
+   СЕКЦИЯ 1: ВЕРХНИЕ БАЗОВЫЕ КАРТОЧКИ
+   Бесшовное склеивание, идеальная симметрия и Glassmorphism
+========================================= */
+
+/* 1. ОБЩИЕ СТИЛИ (Фон и боковые рамки) */
+#base-content h3:nth-of-type(-n+5),
+#base-content h3:nth-of-type(-n+5) + p,
+#base-content h3:nth-of-type(-n+5) + img,
+#base-content h3:nth-of-type(-n+5) + p + img,
+#base-content h3:nth-of-type(-n+5) + img + p {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 850px;
+    box-sizing: border-box;
+    /* Создаем чистый и современный эффект стекла */
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* 2. ШАПКА КАРТОЧКИ (Заголовок h3) */
+/* Закругляем верхние углы и добавляем простор */
+#base-content h3:nth-of-type(-n+5) {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 32px 32px 0 0;
+    margin-top: 50px; /* Увеличиваем отступ между карточками для «воздуха» */
+    padding: 45px 40px 15px 40px;
+    font-family: 'Playfair Display', serif; /* Премиальный шрифт для акцента */
+    font-size: 32px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.5px;
+}
+
+/* 3. СЕРЕДИНА КАРТОЧКИ (Изображение) */
+/* Центрируем картинки, если они есть */
+#base-content h3:nth-of-type(-n+5) + img,
+#base-content h3:nth-of-type(-n+5) + p + img {
+    display: block;
+    max-width: 80px;
+    height: auto;
+    padding: 15px 40px;
+    margin: 0 auto;
+}
+
+/* 4. НИЗ КАРТОЧКИ (Текст p) */
+/* Формируем нижнюю рамку и закругляем нижние углы */
+#base-content h3:nth-of-type(-n+5) + p,
+#base-content h3:nth-of-type(-n+5) + img + p {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0 0 32px 32px;
+    padding: 10px 50px 45px 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.75); /* Слегка приглушенный цвет для читаемости */
+    margin-bottom: 0;
+}
+
+/* 5. ИНТЕРАКТИВНОСТЬ (Ховер-эффекты) */
+/* Легкое подсвечивание всего блока при наведении на заголовок */
+#base-content h3:nth-of-type(-n+5):hover,
+#base-content h3:nth-of-type(-n+5):hover + p,
+#base-content h3:nth-of-type(-n+5):hover + img,
+#base-content h3:nth-of-type(-n+5):hover + img + p {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+/* ==========================================================================
+   РАЗДЕЛЕНИЕ: ПЕРВЫЕ ДВЕ КАРТОЧКИ СЛЕВА И СПРАВА (ДРУГ НАПРОТИВ ДРУГА)
+   ========================================================================== */
+
+/* Увеличиваем ширину контейнера для идеального баланса двух колонок */
+#base-content {
+    max-width: 1200px;
+}
+
+/* Элементы ПЕРВОЙ карточки отправляем в левую колонку (Колонка 1) */
+#base-content h3:nth-of-type(1),
+#base-content h3:nth-of-type(1) + p,
+#base-content h3:nth-of-type(1) + img,
+#base-content h3:nth-of-type(1) + p + img,
+#base-content h3:nth-of-type(1) + img + p {
+    grid-column: 1;
+}
+
+/* Элементы ВТОРОЙ карточки отправляем в правую колонку (Колонка 2) */
+#base-content h3:nth-of-type(2),
+#base-content h3:nth-of-type(2) + p,
+#base-content h3:nth-of-type(2) + img,
+#base-content h3:nth-of-type(2) + p + img,
+#base-content h3:nth-of-type(2) + img + p {
+    grid-column: 2;
+}
+
+/* Синхронизируем верхний отступ, чтобы заголовки обеих карточек были на одной линии */
+#base-content h3:nth-of-type(1),
+#base-content h3:nth-of-type(2) {
+    margin-top: 50px;
+}
+
+/* Полная адаптивность: на смартфонах сетка отключится, и карточки красиво встанут в один ряд */
+@media (max-width: 768px) {
+    #base-content h3:nth-of-type(1),
+    #base-content h3:nth-of-type(2) {
+        grid-column: auto;
+    }
+}
+/* ==========================================================================
+   ВЫРАВНИВАНИЕ 1 И 2 КАРТОЧКИ БЕЗ ЗАТРАГИВАНИЯ 3, 4 И 5
+   ========================================================================== */
+
+/* Создаем специальную внутреннюю мини-сетку ТОЛЬКО для карточек 1 и 2.
+   Они будут стоять в два столбика, а их общая ширина будет ровно 800px
+   (как сейчас стоит max-width у карточек 3, 4 и 5). */
+
+/* Отправляем первую карточку в левый столбик */
+#base-content h3:nth-of-type(1),
+#base-content h3:nth-of-type(1) + p,
+#base-content h3:nth-of-type(1) + img,
+#base-content h3:nth-of-type(1) + p + img,
+#base-content h3:nth-of-type(1) + img + p {
+    grid-column: 1;
+    max-width: 100%; /* Разрешаем занять свою половину */
+}
+
+/* Отправляем вторую карточку в правый столбик */
+#base-content h3:nth-of-type(2),
+#base-content h3:nth-of-type(2) + p,
+#base-content h3:nth-of-type(2) + img,
+#base-content h3:nth-of-type(2) + p + img,
+#base-content h3:nth-of-type(2) + img + p {
+    grid-column: 2;
+    max-width: 100%; /* Разрешаем занять свою половину */
+}
+
+/* Принудительно задаем общую ширину для этих двух колонок,
+   чтобы они вместе равнялись карточкам 3,4,5 (800px) */
+@media (min-width: 769px) {
+    #base-content {
+        /* Настраиваем ширину колонок так, чтобы 1 и 2 карточки суммарно давали 800px (включая gap 30px) */
+        grid-template-columns: 385px 385px;
+        justify-content: center; /* Центрируем всю конструкцию */
+    }
+
+    /* Карточки 3, 4 и 5 продолжат занимать обе колонки,
+       что в сумме даст 385 + 30 + 385 = 800px,
+       ровно столько же, сколько их изначальный max-width */
+    #base-content h3:nth-of-type(n+3):nth-of-type(-n+5),
+    #base-content h3:nth-of-type(n+3):nth-of-type(-n+5) + p,
+    #base-content h3:nth-of-type(n+3):nth-of-type(-n+5) + img,
+    #base-content h3:nth-of-type(n+3):nth-of-type(-n+5) + p + img,
+    #base-content h3:nth-of-type(n+3):nth-of-type(-n+5) + img + p {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Чтобы текст в сузившихся карточках 1 и 2 смотрелся лучше, чуть уменьшаем боковые отступы */
+#base-content h3:nth-of-type(1),
+#base-content h3:nth-of-type(2),
+#base-content h3:nth-of-type(1) + p,
+#base-content h3:nth-of-type(2) + p {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}
+
+/* ==========================================================================
+   ЖЕЛЕЗОБЕТОННОЕ ВЫРАВНИВАНИЕ 1 И 2 КАРТОЧКИ (БЕЗ УЩЕРБА ДЛЯ 3, 4, 5)
+   ========================================================================== */
+
+/* 1. Принудительно ставим Заголовки (h3) 1 и 2 карточки на одну линию (строка 3) */
+#base-content h3:nth-of-type(1) { grid-column: 1; grid-row: 3; }
+#base-content h3:nth-of-type(2) { grid-column: 2; grid-row: 3; }
+
+/* 2. Принудительно ставим Текст (p) 1 и 2 карточки на одну линию (строка 4) */
+#base-content h3:nth-of-type(1) + p { grid-column: 1; grid-row: 4; }
+#base-content h3:nth-of-type(2) + p { grid-column: 2; grid-row: 4; }
+
+/* 3. Принудительно ставим Картинки (img) и нижний текст на одну линию (строки 5 и 6) */
+#base-content h3:nth-of-type(1) + p + img,
+#base-content h3:nth-of-type(1) + img { grid-column: 1; grid-row: 5; }
+
+#base-content h3:nth-of-type(2) + p + img,
+#base-content h3:nth-of-type(2) + img { grid-column: 2; grid-row: 5; }
+
+#base-content h3:nth-of-type(1) + img + p,
+#base-content h3:nth-of-type(1) + p + img + p { grid-column: 1; grid-row: 6; }
+
+#base-content h3:nth-of-type(2) + img + p,
+#base-content h3:nth-of-type(2) + p + img + p { grid-column: 2; grid-row: 6; }
+
+/* 4. Опускаем 1 и 2 карточки вниз (ближе к 3 карточке) и выравниваем ширину */
+#base-content h3:nth-of-type(1),
+#base-content h3:nth-of-type(2) {
+    margin-top: 80px !important; /* Опускаем карточки, чтобы они не висели слишком высоко */
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* 5. Гарантируем, что все внутренние блоки занимают 100% своей колонки = одинаковая ширина */
+#base-content h3:nth-of-type(1) + p,
+#base-content h3:nth-of-type(1) + img,
+#base-content h3:nth-of-type(1) + p + img,
+#base-content h3:nth-of-type(1) + img + p,
+#base-content h3:nth-of-type(2) + p,
+#base-content h3:nth-of-type(2) + img,
+#base-content h3:nth-of-type(2) + p + img,
+#base-content h3:nth-of-type(2) + img + p {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* 6. Приближаем дно 1 и 2 карточки вплотную к 3 карточке */
+#base-content h3:nth-of-type(1) + p:not(:has(+ img)),
+#base-content h3:nth-of-type(1) + img + p,
+#base-content h3:nth-of-type(1) + p + img,
+#base-content h3:nth-of-type(2) + p:not(:has(+ img)),
+#base-content h3:nth-of-type(2) + img + p,
+#base-content h3:nth-of-type(2) + p + img {
+    margin-bottom: 30px !important; /* Делает дистанцию до 3 карточки минимальной и аккуратной */
+}
+#hacked-content {
+    /* ... остальные стили ... */
+    background-image: var(--h-line-grad), var(--h-line-grad), var(--h-line-grad), var(--h-line-grad);
+    background-size: 100% 1px, 100% 1px, 1px 650px, 1px 650px;
+    background-position: center 30px, center 620px, calc(50% - 495px) 0, calc(50% + 495px) 0; /* 👈 Изменили 650px на 620px */
+    background-repeat: no-repeat;
+}
+/* Добавьте этот класс к нужным карточкам/блокам в HTML (например, class="card-glow") */
+/* Плавный переход для карточек "3 шага" */
+#steps-content h3,
+#steps-content h3 + p {
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+/* Подсветка белым цветом при наведении на ссылку (якорь) */
+#steps-content h3:has(a:hover),
+#steps-content h3:has(a:hover) + p {
+    border-color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+#articles-content {
+    color: white;
+    font-family: "Playfair Display";
+    text-align: center;
+    font-size: 42px;
+    padding-bottom: 20px;
+}
